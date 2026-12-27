@@ -24,11 +24,11 @@ export function FuturisticHeroVisual() {
     <div
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="relative mx-auto flex h-[390px] w-full max-w-[520px] items-center justify-center sm:h-[440px] lg:h-[480px]"
+      className="relative mx-auto flex h-[330px] w-full max-w-[520px] items-center justify-center overflow-hidden sm:h-[440px] lg:h-[480px]"
     >
       {/* Slowly Spinning Outer Orbit Ring */}
       <div
-        className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[395px] sm:w-[395px]"
+        className="pointer-events-none absolute h-[255px] w-[255px] sm:h-[395px] sm:w-[395px]"
         style={{
           transform: `translate(${offset.x * -14}px, ${offset.y * -14}px)`,
           transition: 'transform 0.3s ease-out',
@@ -61,13 +61,13 @@ export function FuturisticHeroVisual() {
           transform: `translate(${offset.x * -22}px, ${offset.y * -16}px)`,
           transition: 'transform 0.2s ease-out',
         }}
-        className="absolute left-0 top-8 sm:left-2"
+        className="absolute left-1 top-6 sm:left-2 sm:top-8"
       >
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="animate-float-alt w-44 overflow-hidden rounded-2xl border border-[#F5F4EF]/15 bg-[#121620] shadow-[0_24px_55px_rgba(0,0,0,0.65)] sm:w-52"
+          className="animate-float-alt w-36 overflow-hidden rounded-2xl border border-[#F5F4EF]/15 bg-[#121620] shadow-[0_24px_55px_rgba(0,0,0,0.65)] sm:w-52"
         >
           <div className="aspect-[4/3] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,13 +90,13 @@ export function FuturisticHeroVisual() {
           transform: `translate(${offset.x * 26}px, ${offset.y * 18}px)`,
           transition: 'transform 0.2s ease-out',
         }}
-        className="absolute bottom-6 right-0 sm:right-2"
+        className="absolute bottom-4 right-1 sm:bottom-6 sm:right-2"
       >
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
-          className="animate-float-gentle w-44 overflow-hidden rounded-2xl border border-[#00E5FF]/30 bg-[#121620] shadow-[0_24px_55px_rgba(0,0,0,0.65)] sm:w-52"
+          className="animate-float-gentle w-36 overflow-hidden rounded-2xl border border-[#00E5FF]/30 bg-[#121620] shadow-[0_24px_55px_rgba(0,0,0,0.65)] sm:w-52"
         >
           <div className="aspect-[4/3] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -125,7 +125,7 @@ export function FuturisticHeroVisual() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="animate-float-slow glass-surface w-60 overflow-hidden rounded-2xl border border-[#C6FF00]/55 shadow-[0_32px_80px_rgba(0,0,0,0.75),0_0_40px_rgba(198,255,0,0.16)] sm:w-72"
+          className="animate-float-slow glass-surface w-52 overflow-hidden rounded-2xl border border-[#C6FF00]/55 shadow-[0_32px_80px_rgba(0,0,0,0.75),0_0_40px_rgba(198,255,0,0.16)] sm:w-72"
         >
           <div className="relative aspect-[4/3] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}

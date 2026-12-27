@@ -129,14 +129,23 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
     return diff;
   };
 
-  const getGeometry = (offset: number) => {
+  const getGeometry = (offset: number, compact = false) => {
     const abs = Math.abs(offset);
     const sign = Math.sign(offset);
     if (abs === 0) return { x: 0, scale: 1, opacity: 1, z: 4 };
-    if (abs === 1) return { x: sign * 200, scale: 0.85, opacity: 0.88, z: 3 };
-    if (abs === 2) return { x: sign * 365, scale: 0.72, opacity: 0.62, z: 2 };
-    return { x: sign * 505, scale: 0.58, opacity: 0.4, z: 1 };
+    if (abs === 1) return { x: sign * (compact ? 118 : 200), scale: compact ? 0.8 : 0.85, opacity: 0.85, z: 3 };
+    if (abs === 2) return { x: sign * (compact ? 210 : 365), scale: 0.72, opacity: compact ? 0 : 0.62, z: 2 };
+    return { x: sign * 505, scale: 0.58, opacity: compact ? 0 : 0.4, z: 1 };
   };
+
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   return (
     <div className="isolate relative z-0 w-full">
@@ -177,13 +186,13 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
 
       {/* Isolated 60fps Coverflow Stage — strictly trapped below header z-[100] */}
       <div
-        className="isolate relative z-0 mx-auto flex h-[470px] w-full items-center justify-center overflow-hidden sm:h-[520px] lg:h-[570px]"
+        className="isolate relative z-0 mx-auto flex h-[395px] w-full items-center justify-center overflow-hidden sm:h-[520px] lg:h-[570px]"
         onPointerLeave={() => setHoveredId(null)}
       >
         {reels.map((reel, idx) => {
           const offset = getSignedOffset(idx);
           const abs = Math.abs(offset);
-          const base = getGeometry(offset);
+          const base = getGeometry(offset, isMobile);
           const isCenter = offset === 0;
           const isHovered = hoveredId === reel.id;
           const someoneElseHovered = hoveredId !== null && !isHovered;
@@ -230,7 +239,7 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
                 willChange: 'transform, opacity',
               }}
               className={cn(
-                'group absolute aspect-[9/16] w-[225px] overflow-hidden rounded-2xl border bg-[#121620] text-left shadow-[0_24px_60px_rgba(0,0,0,0.72)] transition-colors duration-200 sm:w-[255px] lg:w-[280px]',
+                'group absolute aspect-[9/16] w-[195px] overflow-hidden rounded-2xl border bg-[#121620] text-left shadow-[0_24px_60px_rgba(0,0,0,0.72)] transition-colors duration-200 sm:w-[255px] lg:w-[280px]',
                 responsiveVis,
                 isHovered || (isCenter && hoveredId === null)
                   ? 'border-[#C6FF00] shadow-[0_0_40px_var(--accent-glow),0_26px_70px_rgba(0,0,0,0.85)]'

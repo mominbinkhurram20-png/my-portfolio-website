@@ -18,7 +18,7 @@ export default async function HomePage() {
     await getPublicSiteData();
 
   return (
-    <div className="relative">
+    <div className="relative overflow-x-clip">
       {/* FUTURISTIC HERO SECTION */}
       <section className="editorial-grid relative overflow-hidden border-b border-[#F5F4EF]/10">
         <div className="mx-auto max-w-7xl px-6 pb-20 pt-10 md:px-10 md:pb-28 md:pt-16">
@@ -78,7 +78,7 @@ export default async function HomePage() {
               {/* Clean Stats Row */}
               <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-[#F5F4EF]/10 pt-7">
                 <div>
-                  <p className="font-editorial text-4xl leading-none text-[#C6FF00]">
+                  <p className="whitespace-nowrap font-editorial text-3xl leading-none text-[#C6FF00] sm:text-4xl">
                     {profile.experience_years}
                   </p>
                   <p className="mt-1.5 font-ui text-[10px] uppercase tracking-[0.18em] text-[#9CA3AF]">
@@ -86,7 +86,7 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <div>
-                  <p className="font-editorial text-4xl leading-none text-[#F5F4EF]">
+                  <p className="whitespace-nowrap font-editorial text-3xl leading-none text-[#F5F4EF] sm:text-4xl">
                     {skills.length}+
                   </p>
                   <p className="mt-1.5 font-ui text-[10px] uppercase tracking-[0.18em] text-[#9CA3AF]">
@@ -94,7 +94,7 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <div>
-                  <p className="font-editorial text-4xl leading-none text-[#00E5FF]">
+                  <p className="whitespace-nowrap font-editorial text-3xl leading-none text-[#00E5FF] sm:text-4xl">
                     PK
                   </p>
                   <p className="mt-1.5 font-ui text-[10px] uppercase tracking-[0.18em] text-[#9CA3AF]">
