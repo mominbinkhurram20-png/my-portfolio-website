@@ -18,11 +18,11 @@ interface ReelItem {
 
 const REAL_REELS: ReelItem[] = [
   {
-    id: 'reel-ig-1',
-    title: 'Instagram Feature Reel 01',
-    subtitle: 'Instagram Reel',
-    coverUrl: '/demo/cat-motion-graphics.jpg',
-    videoUrl: 'https://www.instagram.com/reel/DcL6bKeN_-3/',
+    id: 'reel-in-kitchen',
+    title: '5 Dream Kitchen Details',
+    subtitle: 'IN Enterprises',
+    coverUrl: '/reels/in-enterprises-kitchen-design-cover.jpg',
+    videoUrl: '/reels/in-enterprises-kitchen-design.mp4',
   },
   {
     id: 'reel-concept-mp4',
@@ -32,11 +32,18 @@ const REAL_REELS: ReelItem[] = [
     videoUrl: '/reels/concept-reel-01.mp4',
   },
   {
-    id: 'reel-ig-2',
-    title: 'Instagram Feature Reel 02',
-    subtitle: 'Instagram Reel',
-    coverUrl: '/demo/sub-digital-marketing.jpg',
-    videoUrl: 'https://www.instagram.com/reel/Dge8lluxADr/',
+    id: 'reel-in-wall-panels',
+    title: '5 Modern Wall Panel Ideas',
+    subtitle: 'IN Enterprises',
+    coverUrl: '/reels/in-enterprises-wall-panels-cover.jpg',
+    videoUrl: '/reels/in-enterprises-wall-panels.mp4',
+  },
+  {
+    id: 'reel-in-plywood',
+    title: 'Leftover Plywood Concept',
+    subtitle: 'IN Enterprises',
+    coverUrl: '/reels/in-enterprises-plywood-ideas-cover.jpg',
+    videoUrl: '/reels/in-enterprises-plywood-ideas.mp4',
   },
 ];
 
