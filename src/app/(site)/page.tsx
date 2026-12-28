@@ -9,6 +9,7 @@ import { HorizontalTimeline } from '@/components/HorizontalTimeline';
 import { MotionReelsShowcase } from '@/components/MotionReelsShowcase';
 import { ToolCardWiggle } from '@/components/ToolCardWiggle';
 import { AiToolsCard } from '@/components/AiToolsCard';
+import { ClientReviews } from '@/components/ClientReviews';
 import { Reveal } from '@/components/EditorialMotion';
 
 export const dynamic = 'force-dynamic';
@@ -263,6 +264,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      {/* ANIMATED CLIENT REVIEWS MARQUEE */}
+      <ClientReviews />
     </div>
   );
 }
