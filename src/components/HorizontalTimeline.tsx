@@ -1,7 +1,17 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowUpRight,
+  Briefcase,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import type { ExperienceEntry } from '@/lib/types';
 import { SpotlightCard } from './InteractiveFX';
 
@@ -10,9 +20,10 @@ interface HorizontalTimelineProps {
 }
 
 /**
- * Responsive Experience Timeline:
+ * Responsive Interactive Experience Timeline:
  * - Desktop (md+): Left-to-right alternating horizontal rail (BELOW → ABOVE → BELOW → ABOVE).
- * - Mobile (<md): Crisp vertical glowing timeline with left node rail & full-width readable cards.
+ * - Mobile (<md): Crisp top-to-bottom vertical glowing timeline.
+ * - Clicking ANY card opens a rich glassmorphic Role Detail Modal with full rewritten highlights!
  */
 export function HorizontalTimeline({ entries }: HorizontalTimelineProps) {
   const chronological = [...entries].sort((a, b) => {
@@ -24,51 +35,72 @@ export function HorizontalTimeline({ entries }: HorizontalTimelineProps) {
     return getStartTimestamp(a.period_label) - getStartTimestamp(b.period_label);
   });
 
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (activeIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveIdx(null);
+      if (e.key === 'ArrowRight') setActiveIdx((i) => (i === null ? null : (i + 1) % chronological.length));
+      if (e.key === 'ArrowLeft')
+        setActiveIdx((i) =>
+          i === null ? null : (i - 1 + chronological.length) % chronological.length
+        );
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [activeIdx, chronological.length]);
+
   if (chronological.length === 0) return null;
+
+  const activeEntry = activeIdx !== null ? chronological[activeIdx] : null;
 
   return (
     <div className="w-full">
-      {/* ================================================================
-          MOBILE (<md): Clean Vertical Timeline (Zero Cramping / Zero Cut-Off)
-          ================================================================ */}
+      {/* MOBILE (<md): Top-to-Bottom Vertical Timeline */}
       <div className="relative space-y-5 pl-7 md:hidden">
-        {/* Glowing Vertical Left Rail */}
         <div
           className="pointer-events-none absolute bottom-3 left-[9px] top-3 w-[2px] bg-gradient-to-b from-[#00E5FF] via-[#C6FF00] to-[#C6FF00]/60 shadow-[0_0_12px_rgba(198,255,0,0.45)]"
           aria-hidden="true"
         />
 
-        {[...chronological].reverse().map((exp, idx) => (
-          <motion.div
-            key={`mob-${exp.id}`}
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-30px' }}
-            transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
-          >
-            {/* Pulsing Node Dot on Rail */}
-            <span className="absolute -left-[27px] top-5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#C6FF00] bg-[#090B10] shadow-[0_0_12px_rgba(198,255,0,0.55)]">
-              <span className="h-2 w-2 rounded-full bg-[#C6FF00]" />
-            </span>
-
-            <SpotlightCard
-              tilt={false}
-              className="glass-surface rounded-2xl border border-[#F5F4EF]/12 p-4"
+        {[...chronological].reverse().map((exp, revIdx) => {
+          const realIdx = chronological.length - 1 - revIdx;
+          return (
+            <motion.button
+              key={`mob-${exp.id}`}
+              type="button"
+              onClick={() => setActiveIdx(realIdx)}
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.45, delay: revIdx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative block w-full text-left"
             >
-              <TimelineCardContent entry={exp} index={chronological.length - idx} />
-            </SpotlightCard>
-          </motion.div>
-        ))}
+              <span className="absolute -left-[27px] top-5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#C6FF00] bg-[#090B10] shadow-[0_0_12px_rgba(198,255,0,0.55)]">
+                <span className="h-2 w-2 rounded-full bg-[#C6FF00]" />
+              </span>
+
+              <SpotlightCard
+                tilt={false}
+                className="glass-surface rounded-2xl border border-[#F5F4EF]/12 p-4 transition-colors group-hover:border-[#C6FF00]/60"
+              >
+                <TimelineCardContent entry={exp} index={realIdx + 1} />
+              </SpotlightCard>
+            </motion.button>
+          );
+        })}
       </div>
 
-      {/* ================================================================
-          DESKTOP / TABLET (md+): Left-to-Right Alternating Horizontal Rail
-          ================================================================ */}
+      {/* DESKTOP / TABLET (md+): Left-to-Right Alternating Horizontal Rail */}
       <div className="hidden md:block">
         <div className="mb-4 flex items-center justify-between text-xs text-[#9CA3AF]">
           <span className="font-ui uppercase tracking-[0.18em]">
-            2024 → Present · Career Journey
+            2024 → Present · Click any role to read full story
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C6FF00] shadow-[0_0_8px_#C6FF00]" />
@@ -110,36 +142,53 @@ export function HorizontalTimeline({ entries }: HorizontalTimelineProps) {
                     delay: idx * 0.12,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative grid h-[440px] grid-rows-[1fr_32px_1fr] items-center"
+                  className="group relative grid h-[460px] grid-rows-[1fr_32px_1fr] items-center"
                 >
                   {/* TOP SLOT */}
                   <div className="flex h-full flex-col justify-end">
                     {isAbove && (
                       <>
-                        <SpotlightCard className="glass-surface rounded-2xl border border-[#F5F4EF]/12 p-5 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#C6FF00]/60 group-hover:shadow-[0_18px_45px_rgba(198,255,0,0.08)]">
-                          <TimelineCardContent entry={exp} index={idx + 1} />
-                        </SpotlightCard>
+                        <button
+                          type="button"
+                          onClick={() => setActiveIdx(idx)}
+                          className="w-full text-left focus:outline-none"
+                        >
+                          <SpotlightCard className="glass-surface rounded-2xl border border-[#F5F4EF]/12 p-5 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-[#C6FF00]/70 group-hover:shadow-[0_18px_45px_rgba(198,255,0,0.1)]">
+                            <TimelineCardContent entry={exp} index={idx + 1} />
+                          </SpotlightCard>
+                        </button>
                         <div className="mx-auto h-7 w-[2px] bg-gradient-to-b from-[#F5F4EF]/20 to-[#C6FF00] transition-all group-hover:shadow-[0_0_12px_#C6FF00]" />
                       </>
                     )}
                   </div>
 
                   {/* CENTER NODE DOT */}
-                  <div className="relative z-10 flex items-center justify-center">
-                    <span className="absolute h-8 w-8 rounded-full bg-[#C6FF00]/10 opacity-0 blur-sm transition-opacity duration-300 group-hover:opacity-100" />
+                  <button
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    aria-label={`Inspect ${exp.company}`}
+                    className="relative z-10 flex items-center justify-center focus:outline-none"
+                  >
+                    <span className="absolute h-9 w-9 rounded-full bg-[#C6FF00]/15 opacity-0 blur-sm transition-opacity duration-300 group-hover:opacity-100" />
                     <span className="relative flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#C6FF00] bg-[#090B10] shadow-[0_0_14px_rgba(198,255,0,0.55)] transition-transform duration-300 group-hover:scale-125">
                       <span className="h-2 w-2 rounded-full bg-[#C6FF00]" />
                     </span>
-                  </div>
+                  </button>
 
                   {/* BOTTOM SLOT */}
                   <div className="flex h-full flex-col justify-start">
                     {!isAbove && (
                       <>
                         <div className="mx-auto h-7 w-[2px] bg-gradient-to-t from-[#F5F4EF]/20 to-[#C6FF00] transition-all group-hover:shadow-[0_0_12px_#C6FF00]" />
-                        <SpotlightCard className="glass-surface rounded-2xl border border-[#F5F4EF]/12 p-5 transition-all duration-300 group-hover:translate-y-1 group-hover:border-[#C6FF00]/60 group-hover:shadow-[0_18px_45px_rgba(198,255,0,0.08)]">
-                          <TimelineCardContent entry={exp} index={idx + 1} />
-                        </SpotlightCard>
+                        <button
+                          type="button"
+                          onClick={() => setActiveIdx(idx)}
+                          className="w-full text-left focus:outline-none"
+                        >
+                          <SpotlightCard className="glass-surface rounded-2xl border border-[#F5F4EF]/12 p-5 transition-all duration-300 group-hover:translate-y-1.5 group-hover:border-[#C6FF00]/70 group-hover:shadow-[0_18px_45px_rgba(198,255,0,0.1)]">
+                            <TimelineCardContent entry={exp} index={idx + 1} />
+                          </SpotlightCard>
+                        </button>
                       </>
                     )}
                   </div>
@@ -149,6 +198,115 @@ export function HorizontalTimeline({ entries }: HorizontalTimelineProps) {
           </div>
         </div>
       </div>
+
+      {/* FULL ROLE DETAIL MODAL (Click any Experience Card) */}
+      <AnimatePresence>
+        {activeEntry && activeIdx !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/82 p-4 backdrop-blur-xl"
+            onClick={() => setActiveIdx(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeEntry.company}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-surface relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#C6FF00]/45 p-6 shadow-[0_32px_90px_rgba(0,0,0,0.85),0_0_45px_var(--accent-soft)] sm:p-8"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveIdx(null)}
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#F5F4EF]/15 bg-[#090B10]/85 text-[#F5F4EF] transition-colors hover:border-[#C6FF00] hover:text-[#C6FF00]"
+                aria-label="Close role details"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2.5 pr-12">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C6FF00]/35 bg-[#C6FF00]/12 px-3 py-1 font-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C6FF00]">
+                  <Calendar className="h-3 w-3" />
+                  {activeEntry.period_label}
+                </span>
+                {activeEntry.location && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#F5F4EF]/12 bg-[#090B10]/65 px-3 py-1 text-xs text-[#9CA3AF]">
+                    <MapPin className="h-3 w-3 text-[#00E5FF]" />
+                    {activeEntry.location}
+                  </span>
+                )}
+              </div>
+
+              <div className="mt-5 flex items-baseline gap-3">
+                <span className="font-editorial text-4xl leading-none text-[#C6FF00]/80">
+                  0{activeIdx + 1}
+                </span>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-[#F5F4EF] sm:text-3xl">
+                  {activeEntry.company}
+                </h3>
+              </div>
+
+              <p className="mt-1.5 inline-flex items-center gap-2 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-[#00E5FF]">
+                <Briefcase className="h-3.5 w-3.5" />
+                {activeEntry.role}
+              </p>
+
+              {/* Key Contributions */}
+              <div className="mt-7 border-t border-[#F5F4EF]/10 pt-6">
+                <p className="mb-4 inline-flex items-center gap-2 font-ui text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C6FF00]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Key Contributions &amp; Craft
+                </p>
+
+                <ul className="space-y-3.5">
+                  {activeEntry.highlights.map((item, hIdx) => (
+                    <motion.li
+                      key={hIdx}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.3, delay: hIdx * 0.05 }}
+                      className="flex items-start gap-3 rounded-xl border border-[#F5F4EF]/8 bg-[#090B10]/55 p-3.5 text-sm leading-relaxed text-[#F5F4EF]/90"
+                    >
+                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#C6FF00] shadow-[0_0_8px_#C6FF00]" />
+                      <span>{item}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Prev / Next Navigation */}
+              <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#F5F4EF]/10 pt-5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIdx((activeIdx - 1 + chronological.length) % chronological.length)
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F5F4EF]/15 px-4 py-2 font-ui text-[11px] uppercase tracking-[0.14em] text-[#F5F4EF] transition-colors hover:border-[#C6FF00] hover:text-[#C6FF00]"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  Previous Role
+                </button>
+                <span className="text-xs text-[#9CA3AF]">
+                  {activeIdx + 1} / {chronological.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveIdx((activeIdx + 1) % chronological.length)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#C6FF00] px-4 py-2 font-ui text-[11px] font-bold uppercase tracking-[0.14em] text-[#090B10] transition-transform hover:-translate-y-0.5"
+                >
+                  Next Role
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -190,10 +348,15 @@ function TimelineCardContent({
       </div>
 
       {entry.highlights[0] && (
-        <p className="mt-3 text-xs leading-relaxed text-[#9CA3AF] md:line-clamp-2">
+        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#9CA3AF]">
           {entry.highlights[0]}
         </p>
       )}
+
+      <div className="mt-3.5 inline-flex items-center gap-1 font-ui text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C6FF00] transition-transform group-hover:translate-x-0.5">
+        <span>Read Full Details</span>
+        <ArrowUpRight className="h-3 w-3" />
+      </div>
     </div>
   );
 }
