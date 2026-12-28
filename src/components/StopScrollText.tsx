@@ -22,23 +22,23 @@ export function StopScrollText({ fullName, experienceYears }: StopScrollTextProp
         style={{ color: 'var(--text-primary)' }}
         className="font-display text-[clamp(2.55rem,5.2vw,5.15rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.04em]"
       >
-        {/* Line 1: VISUALS THAT */}
+        {/* Line 1: VISUALS THAT STOP */}
         <motion.span
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="inline-block"
         >
-          Visuals{' '}
-        </motion.span>
+          Visuals
+        </motion.span>{' '}
         <motion.span
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="inline-block"
         >
-          that{' '}
-        </motion.span>
+          that
+        </motion.span>{' '}
 
         {/* Kinetic Overlapping + Wiggling "STOP" */}
         <span className="relative inline-block">

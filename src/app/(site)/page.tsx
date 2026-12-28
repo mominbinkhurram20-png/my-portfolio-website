@@ -275,8 +275,11 @@ export default async function HomePage() {
               End of Showcase
             </p>
             <h2
-              style={{ color: 'var(--text-primary)' }}
-              className="mt-4 font-display text-[clamp(3.2rem,9vw,7.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]"
+              style={{
+                color: 'var(--text-primary)',
+                fontFamily: '"Coolvetica", var(--font-display), sans-serif',
+              }}
+              className="mt-4 text-[clamp(3.6rem,10vw,8.4rem)] font-normal leading-[0.94] tracking-[0.01em]"
             >
               Thank{' '}
               <span
@@ -287,7 +290,6 @@ export default async function HomePage() {
               >
                 You
               </span>
-              .
             </h2>
             <p
               style={{ color: 'var(--text-secondary)' }}
