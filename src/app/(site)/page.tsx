@@ -115,50 +115,7 @@ export default async function HomePage() {
         ]}
       />
 
-      {/* INTERACTIVE 3D FOLDER → SUB-FOLDER → GALLERY VAULT */}
-      <section id="portfolio-vault" className="scroll-mt-24 border-b border-[#F5F4EF]/10 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <Reveal>
-            <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <p className="inline-flex items-center gap-2 font-ui text-xs uppercase tracking-[0.22em] text-[#C6FF00]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  My Creative Work
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F4EF] sm:text-4xl md:text-5xl">
-                  Dive into my{' '}
-                  <span style={{ color: 'var(--accent-text)' }}>Creations</span>.
-                </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9CA3AF] md:text-base">
-                  Selected campaigns, visual systems, and digital craft across industries.
-                </p>
-              </div>
-              <Link
-                href="/portfolio"
-                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-ui text-xs font-medium uppercase tracking-[0.18em] text-[#C6FF00] hover:underline"
-              >
-                See All Work
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <FolderVault categories={categories} projects={projects} compactHeader />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 7-COLUMN STEPPED-SCALE MOTION GRAPHICS REELS SHOWCASE */}
-      <section className="isolate relative z-0 border-b border-[#F5F4EF]/10 bg-[#0C0F16]/60 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <Reveal>
-            <MotionReelsShowcase projects={projects} />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* HORIZONTAL LEFT-TO-RIGHT ALTERNATING EXPERIENCE TIMELINE */}
+      {/* 2. HORIZONTAL LEFT-TO-RIGHT ALTERNATING EXPERIENCE TIMELINE */}
       <section className="border-b border-[#F5F4EF]/10 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <Reveal>
@@ -186,8 +143,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* CORE TOOLKIT & EDUCATION */}
-      <section className="py-20 md:py-28">
+      {/* 3. CORE TOOLKIT & EDUCATION */}
+      <section className="border-b border-[#F5F4EF]/10 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-8">
@@ -256,8 +213,95 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-      {/* ANIMATED CLIENT REVIEWS MARQUEE */}
+
+      {/* 4. INTERACTIVE FOLDER → SUB-FOLDER → INSTAGRAM GRID VAULT */}
+      <section id="portfolio-vault" className="scroll-mt-24 border-b border-[#F5F4EF]/10 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <Reveal>
+            <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <p className="inline-flex items-center gap-2 font-ui text-xs uppercase tracking-[0.22em] text-[#C6FF00]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  My Creative Work
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F4EF] sm:text-4xl md:text-5xl">
+                  Dive into my{' '}
+                  <span style={{ color: 'var(--accent-text)' }}>Creations</span>.
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9CA3AF] md:text-base">
+                  Selected campaigns, visual systems, and digital craft across industries.
+                </p>
+              </div>
+              <Link
+                href="/portfolio"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-ui text-xs font-medium uppercase tracking-[0.18em] text-[#C6FF00] hover:underline"
+              >
+                See All Work
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <FolderVault categories={categories} projects={projects} compactHeader />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. 7-COLUMN STEPPED-SCALE MOTION GRAPHICS REELS SHOWCASE */}
+      <section className="isolate relative z-0 border-b border-[#F5F4EF]/10 bg-[#0C0F16]/60 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <Reveal>
+            <MotionReelsShowcase projects={projects} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ANIMATED CLIENT REVIEWS MARQUEE (hidden automatically while placeholders) */}
       <ClientReviews />
+
+      {/* 6. THANK YOU CLOSING SLIDE */}
+      <section className="editorial-grid relative overflow-hidden py-24 md:py-36">
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px] sm:h-96 sm:w-96"
+          style={{ background: 'var(--accent-soft)' }}
+        />
+        <div className="relative z-10 mx-auto max-w-5xl px-6 text-center md:px-10">
+          <Reveal>
+            <p
+              style={{ color: 'var(--accent-text)' }}
+              className="font-ui text-xs font-semibold uppercase tracking-[0.3em]"
+            >
+              End of Showcase
+            </p>
+            <h2
+              style={{ color: 'var(--text-primary)' }}
+              className="mt-4 font-display text-[clamp(3.2rem,9vw,7.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]"
+            >
+              Thank{' '}
+              <span
+                style={{
+                  color: 'var(--accent-text)',
+                  textShadow: '0 0 36px var(--accent-glow)',
+                }}
+              >
+                You
+              </span>
+              .
+            </h2>
+            <p
+              style={{ color: 'var(--text-secondary)' }}
+              className="mx-auto mt-5 max-w-xl text-sm leading-relaxed sm:text-lg"
+            >
+              For taking the time to scroll through my work. Have a bold idea or brand ready to stand out? Scroll down and let&apos;s talk.
+            </p>
+            <div
+              className="mx-auto mt-8 h-px w-24 rounded-full"
+              style={{ background: 'var(--accent)' }}
+            />
+          </Reveal>
+        </div>
+      </section>
     </div>
   );
 }
