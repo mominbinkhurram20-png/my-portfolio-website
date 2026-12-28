@@ -19,7 +19,7 @@ export function Footer({ profile, socialLinks }: FooterProps) {
     'https://www.instagram.com/';
   const linkedinLink =
     socialLinks.find((s) => s.platform.toLowerCase().includes('linkedin'))?.url ||
-    'https://www.linkedin.com/';
+    'https://www.linkedin.com/in/momin-bin-khurram-803808425/';
 
   return (
     <footer className="border-t border-[#F5F4EF]/10 bg-[#090B10]/92 backdrop-blur-md">
