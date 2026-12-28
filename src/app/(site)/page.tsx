@@ -22,11 +22,11 @@ export default async function HomePage() {
   return (
     <div className="relative overflow-x-clip">
       {/* FUTURISTIC HERO SECTION */}
-      <section className="editorial-grid relative overflow-hidden border-b border-[#F5F4EF]/10">
+      <section className="editorial-grid relative overflow-x-clip border-b border-[#F5F4EF]/10">
         <div className="mx-auto max-w-7xl px-6 pb-20 pt-10 md:px-10 md:pb-28 md:pt-16">
-          <div className="grid items-center gap-10 md:grid-cols-12 md:gap-6 lg:gap-8">
-            {/* Left Copy Column */}
-            <div className="md:col-span-7">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+            {/* Left Column: Larger Phone + Fade-in Name/Bio Side-by-Side */}
+            <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
                 {profile.show_availability && (
                   <AvailabilityBadge
@@ -39,20 +39,10 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <StopScrollText />
-
-              <div className="mt-6 max-w-xl space-y-2">
-                <p className="font-display text-lg font-semibold tracking-normal text-[#F5F4EF] sm:text-xl">
-                  Hi, I&apos;m{' '}
-                  <span className="tracking-wide text-[#C6FF00]">{profile.full_name}</span>
-                </p>
-                <p className="font-ui text-xs font-medium uppercase tracking-[0.18em] text-[#F5F4EF]/85">
-                  Graphic Designer &amp; Visual Creative &nbsp;·&nbsp; {profile.experience_years} Experience
-                </p>
-                <p className="pt-1.5 text-sm leading-relaxed text-[#9CA3AF] sm:text-base">
-                  Your brand gets one second to earn attention online. I design scroll-stopping campaigns, motion reels, and bold identities that make people pause, trust your brand, and actually reach out to work with you.
-                </p>
-              </div>
+              <StopScrollText
+                fullName={profile.full_name}
+                experienceYears={profile.experience_years}
+              />
 
               {/* Single-Line Crisp Action Buttons */}
               <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -101,7 +91,7 @@ export default async function HomePage() {
             </div>
 
             {/* Right Interactive 3D Floating Visual Stack */}
-            <div className="md:col-span-5">
+            <div className="lg:col-span-5">
               <FuturisticHeroVisual />
             </div>
           </div>
