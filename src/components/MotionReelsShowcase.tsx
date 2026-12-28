@@ -16,21 +16,7 @@ interface ReelItem {
   videoUrl: string | null;
 }
 
-const DEFAULT_REEL_SLOTS: ReelItem[] = [
-  {
-    id: 'reel-1',
-    title: 'Corporate Brand Intro',
-    subtitle: 'Business Motion',
-    coverUrl: '/demo/sub-corporate.jpg',
-    videoUrl: null,
-  },
-  {
-    id: 'reel-2',
-    title: 'Luxury Property Reel',
-    subtitle: 'Real Estate Motion',
-    coverUrl: '/demo/sub-real-estate.jpg',
-    videoUrl: null,
-  },
+const REAL_REELS: ReelItem[] = [
   {
     id: 'reel-ig-1',
     title: 'Instagram Feature Reel 01',
@@ -52,20 +38,6 @@ const DEFAULT_REEL_SLOTS: ReelItem[] = [
     coverUrl: '/demo/sub-digital-marketing.jpg',
     videoUrl: 'https://www.instagram.com/reel/Dge8lluxADr/',
   },
-  {
-    id: 'reel-6',
-    title: 'Islamic Seasonal Visual',
-    subtitle: 'Editorial Motion',
-    coverUrl: '/demo/sub-islamic.jpg',
-    videoUrl: null,
-  },
-  {
-    id: 'reel-7',
-    title: 'Fragrance Visual Concept',
-    subtitle: 'Luxury Promo',
-    coverUrl: '/demo/sub-beauty.jpg',
-    videoUrl: null,
-  },
 ];
 
 interface MotionReelsShowcaseProps {
@@ -73,20 +45,16 @@ interface MotionReelsShowcaseProps {
 }
 
 /**
- * Buttery-smooth 60fps 7-reel coverflow showcase.
+ * Buttery-smooth 60fps Coverflow Reel Showcase.
+ * - Surfaces ALL real playable reels (uploaded MP4 + Instagram embeds) & skips empty sample slots!
  * - Uses `isolate z-0` stacking context so reels NEVER pass over the sticky header.
- * - Uses GPU-composited `transform` & `opacity` ONLY (no heavy blur transitions -> zero lag!).
- * - Clears hover immediately on leave, scroll, or slide.
+ * - Plays a muted 4.5s opening hover preview for direct MP4 reels.
  */
 export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps) {
   const liveVideoReels: ReelItem[] = projects
-    .filter(
-      (p) =>
-        p.category?.slug === 'motion-graphics-video-editing' ||
-        p.media?.some((m) => m.media_type === 'video')
-    )
+    .filter((p) => p.media?.some((m) => m.media_type === 'video' && Boolean(m.url)))
     .map((p) => {
-      const vid = p.media?.find((m) => m.media_type === 'video');
+      const vid = p.media?.find((m) => m.media_type === 'video' && Boolean(m.url));
       return {
         id: p.id,
         title: p.title,
@@ -96,13 +64,10 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
       };
     });
 
-  const reels: ReelItem[] =
-    liveVideoReels.length >= 7
-      ? liveVideoReels.slice(0, 7)
-      : [...liveVideoReels, ...DEFAULT_REEL_SLOTS.slice(liveVideoReels.length, 7)];
+  const reels: ReelItem[] = [...REAL_REELS, ...liveVideoReels];
 
   const total = reels.length;
-  const [activeIndex, setActiveIndex] = useState(3);
+  const [activeIndex, setActiveIndex] = useState(1);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [playingReel, setPlayingReel] = useState<ReelItem | null>(null);
 

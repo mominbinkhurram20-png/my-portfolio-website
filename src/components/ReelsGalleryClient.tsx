@@ -16,7 +16,7 @@ interface ReelCardItem {
   description: string;
 }
 
-const DEFAULT_REELS: ReelCardItem[] = [
+const REAL_REELS: ReelCardItem[] = [
   {
     id: 'r-concept-mp4',
     title: 'Concept Motion Reel',
@@ -41,73 +41,13 @@ const DEFAULT_REELS: ReelCardItem[] = [
     videoUrl: 'https://www.instagram.com/reel/Dge8lluxADr/',
     description: 'Published Instagram Reel crafted to grab attention and stop viewers from scrolling.',
   },
-  {
-    id: 'r-2',
-    title: 'Digital Campaign Ad Reel',
-    category: 'Social Media Reels',
-    coverUrl: '/demo/sub-digital-marketing.jpg',
-    videoUrl: null,
-    description: 'Scroll-stopping ad creative sequence designed for paid social campaigns.',
-  },
-  {
-    id: 'r-3',
-    title: 'Luxury Property Walkthrough',
-    category: 'Real Estate',
-    coverUrl: '/demo/sub-real-estate.jpg',
-    videoUrl: null,
-    description: 'Editorial property showcase reel with clean overlays and atmospheric pacing.',
-  },
-  {
-    id: 'r-4',
-    title: 'Skincare Product Launch',
-    category: 'Beauty & Skincare',
-    coverUrl: '/demo/sub-beauty.jpg',
-    videoUrl: null,
-    description: 'Minimal soft-luxury reel tailored for skincare product storytelling.',
-  },
-  {
-    id: 'r-5',
-    title: 'Islamic Geometric Intro',
-    category: 'Islamic Designs',
-    coverUrl: '/demo/sub-islamic.jpg',
-    videoUrl: null,
-    description: 'Serene geometric reveal animation for seasonal campaigns and reminders.',
-  },
-  {
-    id: 'r-6',
-    title: 'Corporate Brand Motion',
-    category: 'Business & Corporate',
-    coverUrl: '/demo/sub-corporate.jpg',
-    videoUrl: null,
-    description: 'Crisp executive motion edit aligned with structured brand guidelines.',
-  },
-  {
-    id: 'r-7',
-    title: 'Land Listing Aerial Edit',
-    category: 'Land Listings',
-    coverUrl: '/demo/sub-land-listings.jpg',
-    videoUrl: null,
-    description: 'Investment-focused parcel showcase edit prepared for property marketing.',
-  },
-  {
-    id: 'r-8',
-    title: 'Creative Identity Teaser',
-    category: 'Motion Graphics',
-    coverUrl: '/demo/cat-brand-identity.jpg',
-    videoUrl: null,
-    description: 'Logo animation and visual identity teaser reel.',
-  },
 ];
 
 export function ReelsGalleryClient({ projects }: { projects: PortfolioProject[] }) {
   const liveReels: ReelCardItem[] = projects
-    .filter(
-      (p) =>
-        p.category?.slug === 'motion-graphics-video-editing' ||
-        p.media?.some((m) => m.media_type === 'video')
-    )
+    .filter((p) => p.media?.some((m) => m.media_type === 'video' && Boolean(m.url)))
     .map((p) => {
-      const vid = p.media?.find((m) => m.media_type === 'video');
+      const vid = p.media?.find((m) => m.media_type === 'video' && Boolean(m.url));
       return {
         id: p.id,
         title: p.title,
@@ -118,10 +58,7 @@ export function ReelsGalleryClient({ projects }: { projects: PortfolioProject[] 
       };
     });
 
-  const allReels =
-    liveReels.length >= 6
-      ? liveReels
-      : [...liveReels, ...DEFAULT_REELS.slice(liveReels.length)];
+  const allReels = [...REAL_REELS, ...liveReels];
 
   const categories = ['All', ...Array.from(new Set(allReels.map((r) => r.category)))];
   const [filter, setFilter] = useState('All');
