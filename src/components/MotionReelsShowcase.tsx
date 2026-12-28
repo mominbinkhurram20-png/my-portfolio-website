@@ -157,7 +157,8 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
             Motion &amp; Reels
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F4EF] sm:text-4xl md:text-5xl">
-            Reels built to steal attention.
+            Reels built to steal{' '}
+            <span style={{ color: 'var(--accent-text)' }}>Attention</span>.
           </h2>
           <p className="mt-2 max-w-xl text-sm text-[#9CA3AF]">
             Fast cuts, sharp pacing, and visual hooks engineered to stop thumbs from scrolling past.

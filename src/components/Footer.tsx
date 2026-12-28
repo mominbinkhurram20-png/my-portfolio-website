@@ -30,7 +30,9 @@ export function Footer({ profile, socialLinks }: FooterProps) {
               Get in Touch
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold leading-[1.08] tracking-tight text-[#F5F4EF] sm:text-4xl md:text-5xl">
-              Let&apos;s create something unforgettable together.
+              Let&apos;s create something{' '}
+              <span style={{ color: 'var(--accent-text)' }}>Unforgettable</span>{' '}
+              together.
             </h2>
 
             {/* Direct Contact Channels — Clean Plus Jakarta Sans Font */}

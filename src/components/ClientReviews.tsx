@@ -75,7 +75,8 @@ export function ClientReviews({ reviews = DEFAULT_REVIEW_SLOTS }: ClientReviewsP
               Client Reviews
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F4EF] sm:text-4xl md:text-5xl">
-              Words from people I&apos;ve worked with.
+              Words from people I&apos;ve{' '}
+              <span style={{ color: 'var(--accent-text)' }}>Worked</span> with.
             </h2>
           </div>
 

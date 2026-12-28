@@ -123,7 +123,8 @@ export default async function HomePage() {
                   My Creative Work
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F4EF] sm:text-4xl md:text-5xl">
-                  Dive into my creations.
+                  Dive into my{' '}
+                  <span style={{ color: 'var(--accent-text)' }}>Creations</span>.
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9CA3AF] md:text-base">
                   Selected campaigns, visual systems, and digital craft across industries.
@@ -164,7 +165,8 @@ export default async function HomePage() {
                   Experience Timeline
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F4EF] sm:text-4xl md:text-5xl">
-                  Where I&apos;ve designed &amp; shipped.
+                  Where I&apos;ve Designed &amp;{' '}
+                  <span style={{ color: 'var(--accent-text)' }}>Shipped</span>.
                 </h2>
               </div>
               <Link
@@ -190,7 +192,8 @@ export default async function HomePage() {
                 Creative Arsenal
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F4EF] sm:text-4xl">
-                Tools &amp; disciplines I use every day.
+                Tools &amp;{' '}
+                <span style={{ color: 'var(--accent-text)' }}>Disciplines</span> I use every day.
               </h2>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -213,7 +216,8 @@ export default async function HomePage() {
                 Education
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F4EF]">
-                Academic Base
+                Academic{' '}
+                <span style={{ color: 'var(--accent-cyan-text)' }}>Base</span>
               </h2>
 
               <div className="mt-8 space-y-4">

@@ -25,7 +25,8 @@ export default async function ContactPage() {
             Contact
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-[#F5F4EF] sm:text-5xl md:text-6xl">
-            Let&apos;s Start a Project.
+            Let&apos;s Start a{' '}
+            <span style={{ color: 'var(--accent-text)' }}>Project</span>.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A3A7B0]">
             Have a campaign, brand identity, motion reel, or digital experience in mind? Send a message below or connect directly.
