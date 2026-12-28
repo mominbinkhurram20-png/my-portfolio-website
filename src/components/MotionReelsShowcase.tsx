@@ -19,9 +19,9 @@ interface ReelItem {
 const DEFAULT_REEL_SLOTS: ReelItem[] = [
   {
     id: 'reel-1',
-    title: 'Promo Reel Cut 01',
-    subtitle: 'Social Campaign',
-    coverUrl: '/demo/sub-digital-marketing.jpg',
+    title: 'Corporate Brand Intro',
+    subtitle: 'Business Motion',
+    coverUrl: '/demo/sub-corporate.jpg',
     videoUrl: null,
   },
   {
@@ -32,38 +32,38 @@ const DEFAULT_REEL_SLOTS: ReelItem[] = [
     videoUrl: null,
   },
   {
-    id: 'reel-3',
-    title: 'Skincare Product Teaser',
-    subtitle: 'Beauty & Launch',
-    coverUrl: '/demo/sub-beauty.jpg',
-    videoUrl: null,
-  },
-  {
-    id: 'reel-4',
-    title: 'Kinetic Motion Showreel',
-    subtitle: 'Featured Reel',
+    id: 'reel-ig-1',
+    title: 'Instagram Feature Reel 01',
+    subtitle: 'Instagram Reel',
     coverUrl: '/demo/cat-motion-graphics.jpg',
-    videoUrl: null,
+    videoUrl: 'https://www.instagram.com/reel/DcL6bKeN_-3/',
   },
   {
-    id: 'reel-5',
+    id: 'reel-concept-mp4',
+    title: 'Concept Motion Reel',
+    subtitle: 'Featured Edit',
+    coverUrl: '/reels/concept-reel-01-cover.jpg',
+    videoUrl: '/reels/concept-reel-01.mp4',
+  },
+  {
+    id: 'reel-ig-2',
+    title: 'Instagram Feature Reel 02',
+    subtitle: 'Instagram Reel',
+    coverUrl: '/demo/sub-digital-marketing.jpg',
+    videoUrl: 'https://www.instagram.com/reel/Dge8lluxADr/',
+  },
+  {
+    id: 'reel-6',
     title: 'Islamic Seasonal Visual',
     subtitle: 'Editorial Motion',
     coverUrl: '/demo/sub-islamic.jpg',
     videoUrl: null,
   },
   {
-    id: 'reel-6',
-    title: 'Corporate Brand Intro',
-    subtitle: 'Business Motion',
-    coverUrl: '/demo/sub-corporate.jpg',
-    videoUrl: null,
-  },
-  {
     id: 'reel-7',
-    title: 'Land Showcase Edit',
-    subtitle: 'Aerial Promo',
-    coverUrl: '/demo/sub-land-listings.jpg',
+    title: 'Fragrance Visual Concept',
+    subtitle: 'Luxury Promo',
+    coverUrl: '/demo/sub-beauty.jpg',
     videoUrl: null,
   },
 ];
@@ -379,14 +379,27 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
               </button>
 
               {playingReel.videoUrl ? (
-                <SmartMedia
-                  src={playingReel.videoUrl}
-                  alt={playingReel.title}
-                  type="video"
-                  autoPlay
-                  poster={playingReel.coverUrl}
-                  className="aspect-[9/16] w-full"
-                />
+                <div>
+                  <SmartMedia
+                    src={playingReel.videoUrl}
+                    alt={playingReel.title}
+                    type="video"
+                    autoPlay
+                    poster={playingReel.coverUrl}
+                    className="aspect-[9/16] w-full"
+                  />
+                  {playingReel.videoUrl.includes('instagram.com') && (
+                    <a
+                      href={playingReel.videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1.5 border-t border-white/10 bg-[#090B10] py-3 font-ui text-xs font-semibold uppercase tracking-[0.14em] text-[#C6FF00] hover:underline"
+                    >
+                      Open on Instagram
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
               ) : (
                 <div className="relative aspect-[9/16] w-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

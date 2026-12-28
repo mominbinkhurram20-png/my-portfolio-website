@@ -78,6 +78,16 @@ export function getEmbedVideoUrl(rawUrl: string): { isEmbed: boolean; src: strin
     if (host === 'player.vimeo.com') {
       return { isEmbed: true, src: trimmed };
     }
+
+    if (host === 'instagram.com' || host === 'm.instagram.com') {
+      const match = parsed.pathname.match(/^\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+      if (match && match[2]) {
+        return {
+          isEmbed: true,
+          src: `https://www.instagram.com/reel/${encodeURIComponent(match[2])}/embed/`,
+        };
+      }
+    }
   } catch {
     return { isEmbed: false, src: trimmed };
   }

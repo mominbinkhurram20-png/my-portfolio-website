@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Film, Play, X } from 'lucide-react';
+import { ArrowUpRight, Film, Play, X } from 'lucide-react';
 import type { PortfolioProject } from '@/lib/types';
 import { SmartMedia } from './MediaRenderer';
 import { cn } from '@/lib/utils';
@@ -18,12 +18,28 @@ interface ReelCardItem {
 
 const DEFAULT_REELS: ReelCardItem[] = [
   {
-    id: 'r-1',
-    title: 'Kinetic Motion Showreel',
-    category: 'Motion Graphics',
+    id: 'r-concept-mp4',
+    title: 'Concept Motion Reel',
+    category: 'Featured Reels',
+    coverUrl: '/reels/concept-reel-01-cover.jpg',
+    videoUrl: '/reels/concept-reel-01.mp4',
+    description: 'Short-form concept motion reel edited by Momin bin Khurram with crisp visual pacing.',
+  },
+  {
+    id: 'r-ig-1',
+    title: 'Instagram Feature Reel 01',
+    category: 'Instagram Reels',
     coverUrl: '/demo/cat-motion-graphics.jpg',
-    videoUrl: null,
-    description: 'High-energy kinetic typography and animated reel transitions built for modern feeds.',
+    videoUrl: 'https://www.instagram.com/reel/DcL6bKeN_-3/',
+    description: 'Published Instagram Reel showcasing short-form visual storytelling and motion edits.',
+  },
+  {
+    id: 'r-ig-2',
+    title: 'Instagram Feature Reel 02',
+    category: 'Instagram Reels',
+    coverUrl: '/demo/sub-digital-marketing.jpg',
+    videoUrl: 'https://www.instagram.com/reel/Dge8lluxADr/',
+    description: 'Published Instagram Reel crafted to grab attention and stop viewers from scrolling.',
   },
   {
     id: 'r-2',
@@ -204,14 +220,27 @@ export function ReelsGalleryClient({ projects }: { projects: PortfolioProject[] 
               </button>
 
               {playing.videoUrl ? (
-                <SmartMedia
-                  src={playing.videoUrl}
-                  alt={playing.title}
-                  type="video"
-                  autoPlay
-                  poster={playing.coverUrl}
-                  className="aspect-[9/16] w-full"
-                />
+                <div>
+                  <SmartMedia
+                    src={playing.videoUrl}
+                    alt={playing.title}
+                    type="video"
+                    autoPlay
+                    poster={playing.coverUrl}
+                    className="aspect-[9/16] w-full"
+                  />
+                  {playing.videoUrl.includes('instagram.com') && (
+                    <a
+                      href={playing.videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1.5 border-t border-white/10 bg-[#090B10] py-3 font-ui text-xs font-semibold uppercase tracking-[0.14em] text-[#C6FF00] hover:underline"
+                    >
+                      Open on Instagram
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
               ) : (
                 <div className="relative aspect-[9/16] w-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
