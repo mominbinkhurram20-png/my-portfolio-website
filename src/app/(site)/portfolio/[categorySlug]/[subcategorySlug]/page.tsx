@@ -88,8 +88,8 @@ export default async function SubcategoryGalleryPage({ params }: Props) {
       <div className="mt-12">
         <ProjectGalleryClient
           projects={subProjects}
-          emptyTitle={`No published works inside ${subcategory.name} yet`}
-          emptySubtitle="Upload and publish projects assigned to this subcategory from /admin/projects."
+          emptyTitle="Still working on it"
+          emptySubtitle="Fresh work for this collection is coming soon — check back shortly."
         />
       </div>
     </PageEntrance>

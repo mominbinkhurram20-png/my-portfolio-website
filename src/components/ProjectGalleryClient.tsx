@@ -17,8 +17,8 @@ interface ProjectGalleryClientProps {
 export function ProjectGalleryClient({
   projects,
   initialLayout = 'grid',
-  emptyTitle = 'No published projects in this folder yet',
-  emptySubtitle = 'Projects assigned and published to this category from the Admin Dashboard will appear here automatically.',
+  emptyTitle = 'Still working on it',
+  emptySubtitle = 'Fresh work for this collection is coming soon — check back shortly.',
 }: ProjectGalleryClientProps) {
   const [layout, setLayout] = useState<'grid' | 'masonry'>(initialLayout);
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);

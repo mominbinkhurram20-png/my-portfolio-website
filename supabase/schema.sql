@@ -350,17 +350,13 @@ ALTER TABLE public.media_assets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.contact_messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.activity_logs ENABLE ROW LEVEL SECURITY;
 
--- admin_users: Only an authenticated admin can read their own row or manage list
+-- admin_users: Non-recursive self-read policy (prevents RLS recursion via is_admin())
 DROP POLICY IF EXISTS "admin_users_select_self" ON public.admin_users;
 CREATE POLICY "admin_users_select_self" ON public.admin_users
   FOR SELECT TO authenticated
-  USING (user_id = auth.uid() OR public.is_admin());
+  USING (user_id = auth.uid());
 
 DROP POLICY IF EXISTS "admin_users_manage_admin" ON public.admin_users;
-CREATE POLICY "admin_users_manage_admin" ON public.admin_users
-  FOR ALL TO authenticated
-  USING (public.is_admin())
-  WITH CHECK (public.is_admin());
 
 -- profile_settings: Public read, admin write
 DROP POLICY IF EXISTS "profile_public_read" ON public.profile_settings;
@@ -524,6 +520,43 @@ CREATE POLICY "activity_logs_admin_all" ON public.activity_logs
   FOR ALL TO authenticated
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
+
+-- -----------------------------------------------------------------------------
+-- 17b. LEAST-PRIVILEGE TABLE GRANTS (Required on modern Supabase projects)
+-- RLS policies above strictly enforce published-only anon reads & admin writes.
+-- -----------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+
+GRANT SELECT ON
+  public.profile_settings,
+  public.experience_entries,
+  public.education_entries,
+  public.skills,
+  public.social_links,
+  public.categories,
+  public.subcategories,
+  public.projects,
+  public.project_media
+TO anon;
+
+GRANT INSERT ON public.contact_messages TO anon;
+
+GRANT SELECT ON public.admin_users TO authenticated;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON
+  public.profile_settings,
+  public.experience_entries,
+  public.education_entries,
+  public.skills,
+  public.social_links,
+  public.categories,
+  public.subcategories,
+  public.projects,
+  public.project_media,
+  public.media_assets,
+  public.contact_messages,
+  public.activity_logs
+TO authenticated;
 
 -- -----------------------------------------------------------------------------
 -- 18. SUPABASE STORAGE BUCKET & POLICIES (portfolio-media)

@@ -172,12 +172,6 @@ export function Footer({ profile, socialLinks }: FooterProps) {
           </p>
           <div className="flex items-center gap-6">
             <span>Graphic Designer &amp; Visual Creative</span>
-            <Link
-              href="/admin"
-              className="text-[#9CA3AF]/60 transition-colors hover:text-[#F5F4EF]"
-            >
-              Admin
-            </Link>
           </div>
         </div>
       </div>

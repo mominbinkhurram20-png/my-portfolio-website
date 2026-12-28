@@ -399,10 +399,8 @@ export function FolderVault({
 
             <ProjectGalleryClient
               projects={activeProjects}
-              emptyTitle={`No published projects inside ${
-                selectedSubcategory?.name ?? selectedCategory.name
-              } yet`}
-              emptySubtitle="Upload and publish projects to this folder from the Admin Dashboard (/admin/projects) and they will appear right here."
+              emptyTitle="Still working on it"
+              emptySubtitle="Fresh work for this collection is coming soon — check back shortly."
             />
           </motion.div>
         )}

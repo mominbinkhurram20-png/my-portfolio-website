@@ -91,7 +91,7 @@ export default async function AboutPage() {
                 </p>
               </div>
               <div className="border-t border-[#F5F4EF]/10 pt-4 text-[11px] uppercase tracking-[0.16em] text-[#A3A7B0]">
-                Upload a portrait anytime from /admin/profile
+                Creative Studio · Lahore, Pakistan
               </div>
             </div>
           )}

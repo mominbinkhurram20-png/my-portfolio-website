@@ -35,9 +35,9 @@ export function PortfolioExplorer({ categories, projects }: PortfolioExplorerPro
   if (categories.length === 0) {
     return (
       <div className="rounded-lg border border-dashed border-[#F5F4EF]/15 bg-[#191D24]/40 px-6 py-20 text-center">
-        <p className="font-display text-xl text-[#F5F4EF]">Portfolio folders coming soon</p>
+        <p className="font-display text-xl text-[#F5F4EF]">Still working on it</p>
         <p className="mt-2 text-sm text-[#A3A7B0]">
-          Publish categories and projects inside the Admin Dashboard to populate this archive.
+          Fresh portfolio collections are being curated — check back soon.
         </p>
       </div>
     );

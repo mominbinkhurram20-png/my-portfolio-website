@@ -229,7 +229,7 @@ export function ReelsGalleryClient({ projects }: { projects: PortfolioProject[] 
                       {playing.description}
                     </p>
                     <p className="mt-4 rounded-full border border-[#C6FF00]/30 bg-[#C6FF00]/10 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-[#C6FF00]">
-                      Upload MP4 / YouTube link in /admin
+                      Still working on it
                     </p>
                   </div>
                 </div>

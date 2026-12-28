@@ -380,8 +380,7 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
                       {playingReel.title}
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF]">
-                      Upload your MP4/WebM reel or paste a YouTube/Vimeo URL in{' '}
-                      <span className="text-[#C6FF00]">/admin/projects</span> under Motion Graphics to play it here.
+                      Still working on it — full reel preview dropping soon.
                     </p>
                   </div>
                 </div>
