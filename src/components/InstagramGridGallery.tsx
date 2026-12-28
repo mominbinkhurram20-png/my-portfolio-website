@@ -132,10 +132,15 @@ export function InstagramGridGallery({
                 src={item.url}
                 alt={item.alt}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                draggable={false}
+                className="pointer-events-none h-full w-full select-none object-cover transition-transform duration-500 group-hover:scale-105"
               />
             )}
-            <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/18" />
+            {/* Transparent protective shield intercepts right-click & long-press */}
+            <div
+              data-protected-media="true"
+              className="absolute inset-0 z-10 bg-black/0 transition-colors duration-300 group-hover:bg-black/18"
+            />
           </motion.button>
         ))}
       </div>
@@ -205,7 +210,14 @@ export function InstagramGridGallery({
                 <img
                   src={activeItem.url}
                   alt={activeItem.alt}
-                  className="max-h-[86vh] max-w-full rounded-xl object-contain shadow-2xl"
+                  draggable={false}
+                  className="pointer-events-none max-h-[86vh] max-w-full select-none rounded-xl object-contain shadow-2xl"
+                />
+              )}
+              {!activeItem.isVideo && (
+                <div
+                  data-protected-media="true"
+                  className="absolute inset-0 z-10 rounded-xl"
                 />
               )}
             </motion.div>
