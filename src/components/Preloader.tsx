@@ -67,7 +67,8 @@ export function Preloader() {
           initial={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, scale: 1.06 }}
           transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#090B10] editorial-grid text-[#F5F4EF]"
+          style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-primary)' }}
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center editorial-grid"
           aria-hidden="true"
         >
           {/* Ambient glow */}
@@ -132,8 +133,8 @@ export function Preloader() {
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ delay: 0.22 + idx * 0.08 }}
-                    style={{ borderColor: 'var(--accent)' }}
-                    className={`pointer-events-none absolute h-2.5 w-2.5 border-2 bg-[#090B10] ${pos}`}
+                    style={{ borderColor: 'var(--accent)', backgroundColor: 'var(--bg-main)' }}
+                    className={`pointer-events-none absolute h-2.5 w-2.5 border-2 ${pos}`}
                   />
                 ))}
                 {/* Live size readout pill */}

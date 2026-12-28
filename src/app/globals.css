@@ -19,54 +19,129 @@
 }
 
 /* ============================================================================
-   COLOR PRESETS (Switchable live via Navbar "Change Colors" control!)
+   BASE THEME VARIABLES (DARK DEFAULT)
    ============================================================================ */
 :root,
-html[data-preset="lime"] {
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #090b10;
+  --bg-secondary: #121620;
+  --bg-elevated: #181d2b;
+  --text-primary: #f5f4ef;
+  --text-secondary: #9ca3af;
+  --border-subtle: rgba(245, 244, 239, 0.1);
+  --grid-line: rgba(245, 244, 239, 0.036);
+}
+
+html[data-theme="dark"][data-preset="lime"],
+:root {
   --accent: #c6ff00;
+  --accent-text: #c6ff00;
   --accent-cyan: #00e5ff;
+  --accent-cyan-text: #00e5ff;
   --accent-ink: #090b10;
   --accent-glow: rgba(198, 255, 0, 0.28);
   --accent-soft: rgba(198, 255, 0, 0.12);
 }
-html[data-preset="red"] {
+
+html[data-theme="dark"][data-preset="red"] {
   --accent: #ff3b30;
+  --accent-text: #ff5b52;
   --accent-cyan: #ff7a70;
+  --accent-cyan-text: #ff7a70;
   --accent-ink: #ffffff;
   --accent-glow: rgba(255, 59, 48, 0.34);
   --accent-soft: rgba(255, 59, 48, 0.14);
 }
-html[data-preset="indigo"] {
+
+html[data-theme="dark"][data-preset="indigo"] {
   --accent: #6366f1;
+  --accent-text: #818cf8;
   --accent-cyan: #38bdf8;
+  --accent-cyan-text: #38bdf8;
   --accent-ink: #ffffff;
-  --accent-glow: rgba(99, 102, 241, 0.34);
-  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-glow: rgba(99, 102, 241, 0.36);
+  --accent-soft: rgba(99, 102, 241, 0.15);
 }
-html[data-preset="amber"] {
+
+html[data-theme="dark"][data-preset="amber"] {
   --accent: #f59e0b;
+  --accent-text: #fbbf24;
   --accent-cyan: #fb7185;
+  --accent-cyan-text: #fb7185;
   --accent-ink: #090b10;
   --accent-glow: rgba(245, 158, 11, 0.32);
   --accent-soft: rgba(245, 158, 11, 0.14);
 }
 
-/* Wire preset accent dynamically across existing electric-lime/cyan utilities! */
-html[data-preset] .text-\[\#C6FF00\] { color: var(--accent) !important; }
-html[data-preset] .text-\[\#00E5FF\] { color: var(--accent-cyan) !important; }
-html[data-preset] .bg-\[\#C6FF00\] { background-color: var(--accent) !important; color: var(--accent-ink) !important; }
-html[data-preset] .bg-\[\#00E5FF\] { background-color: var(--accent-cyan) !important; }
-html[data-preset] .border-\[\#C6FF00\],
-html[data-preset] .border-\[\#C6FF00\]\/25,
-html[data-preset] .border-\[\#C6FF00\]\/30,
-html[data-preset] .border-\[\#C6FF00\]\/45,
-html[data-preset] .border-\[\#C6FF00\]\/50,
-html[data-preset] .border-\[\#C6FF00\]\/55,
-html[data-preset] .border-\[\#C6FF00\]\/65,
-html[data-preset] .border-\[\#C6FF00\]\/70,
-html[data-preset] .border-\[\#C6FF00\]\/75 {
-  border-color: var(--accent) !important;
+/* ============================================================================
+   LIGHT MODE — Individually tuned high-contrast palette for ALL 4 presets!
+   ============================================================================ */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-main: #f4f5f2;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #eaede6;
+  --text-primary: #111318;
+  --text-secondary: #4b5563;
+  --border-subtle: rgba(17, 19, 24, 0.1);
+  --grid-line: rgba(17, 19, 24, 0.045);
 }
+
+html[data-theme="light"][data-preset="lime"] {
+  --bg-main: #f4f6f0;
+  --accent: #a6e600;
+  --accent-text: #3f6d00;
+  --accent-cyan: #0284a8;
+  --accent-cyan-text: #0369a1;
+  --accent-ink: #090b10;
+  --accent-glow: rgba(132, 204, 22, 0.32);
+  --accent-soft: rgba(132, 204, 22, 0.14);
+}
+
+html[data-theme="light"][data-preset="red"] {
+  --bg-main: #f8f4f4;
+  --accent: #dc2626;
+  --accent-text: #b91c1c;
+  --accent-cyan: #ea580c;
+  --accent-cyan-text: #c2410c;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(220, 38, 38, 0.28);
+  --accent-soft: rgba(220, 38, 38, 0.1);
+}
+
+html[data-theme="light"][data-preset="indigo"] {
+  --bg-main: #f4f5fb;
+  --accent: #4f46e5;
+  --accent-text: #4338ca;
+  --accent-cyan: #0284c7;
+  --accent-cyan-text: #0369a1;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(79, 70, 229, 0.28);
+  --accent-soft: rgba(79, 70, 229, 0.1);
+}
+
+html[data-theme="light"][data-preset="amber"] {
+  --bg-main: #faf6ee;
+  --accent: #d97706;
+  --accent-text: #92400e;
+  --accent-cyan: #be123c;
+  --accent-cyan-text: #9f1239;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(217, 119, 6, 0.28);
+  --accent-soft: rgba(217, 119, 6, 0.12);
+}
+
+/* ============================================================================
+   DYNAMIC PRESET BINDINGS (Work seamlessly in BOTH Dark & Light Mode)
+   ============================================================================ */
+html[data-preset] .text-\[\#C6FF00\] { color: var(--accent-text) !important; }
+html[data-preset] .text-\[\#00E5FF\] { color: var(--accent-cyan-text) !important; }
+html[data-preset] .bg-\[\#C6FF00\] {
+  background-color: var(--accent) !important;
+  color: var(--accent-ink) !important;
+}
+html[data-preset] .bg-\[\#00E5FF\] { background-color: var(--accent-cyan) !important; }
 html[data-preset] .fill-\[\#C6FF00\] { fill: var(--accent) !important; }
 html[data-preset] .from-\[\#C6FF00\] { --tw-gradient-from: var(--accent) !important; }
 html[data-preset] .to-\[\#C6FF00\] { --tw-gradient-to: var(--accent) !important; }
@@ -78,63 +153,150 @@ html[data-preset] .bg-\[\#C6FF00\]\/12,
 html[data-preset] .bg-\[\#C6FF00\]\/15 {
   background-color: var(--accent-soft) !important;
 }
-html[data-preset] .bg-\[\#C6FF00\]:hover { filter: brightness(1.08); }
-
-/* Keep Light Mode text sharp inside non-photo cards */
-html[data-theme="light"] .text-\[\#C6FF00\] {
-  color: var(--accent) !important;
-}
-html[data-theme="light"][data-preset="lime"] .text-\[\#C6FF00\] {
-  color: #4d7c0f !important;
-}
-html[data-theme="light"] .text-\[\#00E5FF\] {
-  color: var(--accent-cyan) !important;
-}
-html[data-theme="light"][data-preset="lime"] .text-\[\#00E5FF\] {
-  color: #0284a8 !important;
-}
-html[data-theme="light"] .aspect-\[9\/16\] .text-\[\#F5F4EF\] {
-  color: #f5f4ef !important;
-}
-html[data-theme="light"] .aspect-\[9\/16\] .text-\[\#C6FF00\] {
-  color: var(--accent) !important;
-}
-
-/* Dark / Light Base Surfaces */
-html[data-theme="dark"],
-:root {
-  color-scheme: dark;
-  --bg-main: #090b10;
-  --bg-secondary: #121620;
-  --bg-elevated: #181d2b;
-  --text-primary: #f5f4ef;
-  --text-secondary: #9ca3af;
-  --border-subtle: rgba(245, 244, 239, 0.09);
-  --grid-line: rgba(245, 244, 239, 0.036);
+html[data-preset] .border-\[\#C6FF00\],
+html[data-preset] .border-\[\#C6FF00\]\/25,
+html[data-preset] .border-\[\#C6FF00\]\/30,
+html[data-preset] .border-\[\#C6FF00\]\/35,
+html[data-preset] .border-\[\#C6FF00\]\/40,
+html[data-preset] .border-\[\#C6FF00\]\/45,
+html[data-preset] .border-\[\#C6FF00\]\/50,
+html[data-preset] .border-\[\#C6FF00\]\/55,
+html[data-preset] .border-\[\#C6FF00\]\/60,
+html[data-preset] .border-\[\#C6FF00\]\/65,
+html[data-preset] .border-\[\#C6FF00\]\/70,
+html[data-preset] .border-\[\#C6FF00\]\/75 {
+  border-color: var(--accent) !important;
 }
 
 /* ============================================================================
-   LIGHT MODE — Crisp Gallery White + High-Contrast Ink & Punchy Acid Lime
+   LIGHT MODE SURFACE & CONTRAST REFINEMENTS
    ============================================================================ */
-html[data-theme="light"] {
-  color-scheme: light;
-  --bg-main: #f5f6f2;
-  --bg-secondary: #ffffff;
-  --bg-elevated: #ecefe6;
-  --text-primary: #101318;
-  --text-secondary: #4e5563;
-  --accent: #6da800;
-  --accent-cyan: #0091a8;
-  --accent-ink: #ffffff;
-  --border-subtle: rgba(16, 19, 24, 0.1);
-  --grid-line: rgba(16, 19, 24, 0.045);
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-\[\#090B10\],
+html[data-theme="light"] .bg-\[\#0B0B0D\] {
+  background-color: var(--bg-main) !important;
 }
 
+html[data-theme="light"] .bg-\[\#0C0F16\]\/60,
+html[data-theme="light"] .bg-\[\#0E0E12\]\/60,
+html[data-theme="light"] .bg-\[\#0D1017\],
+html[data-theme="light"] .bg-\[\#0D1017\]\/80,
+html[data-theme="light"] .bg-\[\#101014\]\/80 {
+  background-color: rgba(232, 236, 228, 0.72) !important;
+}
+
+/* Cards, surfaces, inner tiles, pills */
+html[data-theme="light"] .bg-\[\#121620\],
+html[data-theme="light"] .bg-\[\#141418\],
+html[data-theme="light"] .bg-\[\#121620\]\/40,
+html[data-theme="light"] .bg-\[\#121620\]\/65,
+html[data-theme="light"] .bg-\[\#121620\]\/70,
+html[data-theme="light"] .bg-\[\#121620\]\/80,
+html[data-theme="light"] .bg-\[\#121620\]\/85,
+html[data-theme="light"] .bg-\[\#121620\]\/90,
+html[data-theme="light"] .bg-\[\#141418\]\/80,
+html[data-theme="light"] .bg-\[\#141418\]\/90,
+html[data-theme="light"] .bg-\[\#151A25\],
+html[data-theme="light"] .bg-\[\#161B28\] {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+}
+
+/* Inner soft sub-cards (AI tool items, timeline modal bullets, navbar icon buttons) */
+html[data-theme="light"] .bg-\[\#090B10\]\/55,
+html[data-theme="light"] .bg-\[\#090B10\]\/65,
+html[data-theme="light"] .bg-\[\#090B10\]\/70 {
+  background-color: rgba(15, 23, 42, 0.045) !important;
+}
+
+/* Glass Navbar Pill, Mobile Dock, Footer */
+html[data-theme="light"] header .backdrop-blur-2xl,
+html[data-theme="light"] nav .backdrop-blur-2xl {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(17, 19, 24, 0.1) !important;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.1), 0 0 22px var(--accent-soft) !important;
+}
+
+html[data-theme="light"] footer,
+html[data-theme="light"] .bg-\[\#090B10\]\/92,
+html[data-theme="light"] .bg-\[\#090B10\]\/90,
+html[data-theme="light"] .bg-\[\#090B10\]\/88,
+html[data-theme="light"] .bg-\[\#090B10\]\/85 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-theme="light"] .glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(247, 248, 245, 0.94) 100%
+  ) !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Crisp dark ink text across Light Mode */
+html[data-theme="light"] .text-\[\#F5F4EF\],
+html[data-theme="light"] .text-\[\#F5F4EF\]\/90,
+html[data-theme="light"] .text-\[\#F5F4EF\]\/85,
+html[data-theme="light"] .text-\[\#F5F4EF\]\/75 {
+  color: #111318 !important;
+}
+
+html[data-theme="light"] .text-\[\#9CA3AF\],
+html[data-theme="light"] .text-\[\#A3A7B0\] {
+  color: #4b5563 !important;
+}
+
+/* Subtle dark hairlines instead of white borders */
+html[data-theme="light"] .border-\[\#F5F4EF\]\/8,
+html[data-theme="light"] .border-\[\#F5F4EF\]\/10,
+html[data-theme="light"] .border-\[\#F5F4EF\]\/12,
+html[data-theme="light"] .border-\[\#F5F4EF\]\/14,
+html[data-theme="light"] .border-\[\#F5F4EF\]\/15,
+html[data-theme="light"] .border-\[\#F5F4EF\]\/18,
+html[data-theme="light"] .border-\[\#F5F4EF\]\/20 {
+  border-color: rgba(17, 19, 24, 0.11) !important;
+}
+
+/* Photo scrim protection: keep text WHITE on dark photo overlays (Reels, Folder flaps, Hero showcase card) */
+html[data-theme="light"] .aspect-\[9\/16\] .text-\[\#F5F4EF\],
+html[data-theme="light"] .aspect-\[9\/16\] .text-\[\#F5F4EF\]\/90 {
+  color: #f5f4ef !important;
+}
+html[data-theme="light"] .aspect-\[9\/16\] .text-\[\#C6FF00\] {
+  color: #c6ff00 !important;
+}
+html[data-theme="light"] .bg-\[\#090B10\]\/75 {
+  background-color: rgba(9, 11, 16, 0.78) !important;
+  color: #f5f4ef !important;
+}
+/* Protect folder flap badges & dark hero/reel play buttons */
+html[data-theme="light"] .shadow-\[0_24px_60px_rgba\(0\,0\,0\,0\.72\)\],
+html[data-theme="light"] .shadow-\[0_28px_70px_rgba\(0\,0\,0\,0\.75\)\] {
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18) !important;
+}
+/* Grain texture softer in Light Mode */
+html[data-theme="light"] .grain-overlay {
+  opacity: 0.012;
+}
+/* Softer ambient background blobs in Light Mode */
+html[data-theme="light"] .bg-\[\#C6FF00\]\/\[0\.055\],
+html[data-theme="light"] .bg-\[\#00E5FF\]\/\[0\.05\] {
+  opacity: 0.6;
+}
+/* Marquee edge fades cleanly match bg-main */
+html[data-theme="light"] .bg-white\/5 {
+  background-color: rgba(17, 19, 24, 0.05) !important;
+}
+
+/* ============================================================================
+   CORE TYPOGRAPHY & GLOBAL UTILITIES
+   ============================================================================ */
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-main);
   color: var(--text-primary);
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
@@ -144,84 +306,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.35s ease, color 0.35s ease;
-}
-
-/* Seamless Light-Mode overrides for dark utility classes across site sections */
-html[data-theme="light"] body,
-html[data-theme="light"] .bg-\[\#090B10\],
-html[data-theme="light"] .bg-\[\#0B0B0D\] {
-  background-color: #f5f6f2 !important;
-}
-html[data-theme="light"] .bg-\[\#0E0E12\]\/60,
-html[data-theme="light"] .bg-\[\#0C0F16\]\/60,
-html[data-theme="light"] .bg-\[\#0D1017\]\/80,
-html[data-theme="light"] .bg-\[\#101014\]\/80 {
-  background-color: rgba(235, 239, 229, 0.85) !important;
-}
-html[data-theme="light"] .bg-\[\#141418\],
-html[data-theme="light"] .bg-\[\#121620\],
-html[data-theme="light"] .bg-\[\#141418\]\/80,
-html[data-theme="light"] .bg-\[\#121620\]\/80,
-html[data-theme="light"] .bg-\[\#121620\]\/90,
-html[data-theme="light"] .bg-\[\#141418\]\/90,
-html[data-theme="light"] .bg-\[\#141418\]\/70,
-html[data-theme="light"] .bg-\[\#121620\]\/70 {
-  background-color: #ffffff !important;
-}
-html[data-theme="light"] .bg-\[\#090B10\]\/85,
-html[data-theme="light"] .bg-\[\#0B0B0D\]\/85,
-html[data-theme="light"] .bg-\[\#0B0B0D\]\/92,
-html[data-theme="light"] .bg-\[\#090B10\]\/92 {
-  background-color: rgba(245, 246, 242, 0.92) !important;
-}
-html[data-theme="light"] .bg-\[\#090B10\]\/88 {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-}
-html[data-theme="light"] .glass-surface {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 248, 242, 0.92) 100%) !important;
-  box-shadow: 0 18px 45px rgba(16, 19, 24, 0.08);
-}
-html[data-theme="light"] .text-\[\#F5F4EF\],
-html[data-theme="light"] .text-\[\#F5F4EF\]\/90,
-html[data-theme="light"] .text-\[\#F5F4EF\]\/85,
-html[data-theme="light"] .text-\[\#F5F4EF\]\/75 {
-  color: #101318 !important;
-}
-html[data-theme="light"] .text-\[\#9CA3AF\],
-html[data-theme="light"] .text-\[\#A3A7B0\] {
-  color: #4e5563 !important;
-}
-html[data-theme="light"] .border-\[\#F5F4EF\]\/10,
-html[data-theme="light"] .border-\[\#F5F4EF\]\/12,
-html[data-theme="light"] .border-\[\#F5F4EF\]\/14,
-html[data-theme="light"] .border-\[\#F5F4EF\]\/15,
-html[data-theme="light"] .border-\[\#F5F4EF\]\/18,
-html[data-theme="light"] .border-\[\#F5F4EF\]\/20 {
-  border-color: rgba(16, 19, 24, 0.12) !important;
-}
-html[data-theme="light"] .text-\[\#C6FF00\] {
-  color: #4d7c0f !important;
-}
-html[data-theme="light"] .text-\[\#00E5FF\] {
-  color: #0284a8 !important;
-}
-html[data-theme="light"] .bg-\[\#C6FF00\] {
-  color: #090b10 !important;
-}
-/* Keep white text crisp over dark photo scrims (Reels, Folder flaps, Hero overlay) in Light Mode */
-html[data-theme="light"] .aspect-\[9\/16\] .text-\[\#F5F4EF\],
-html[data-theme="light"] .aspect-\[9\/16\] .text-\[\#C6FF00\] {
-  color: #f5f4ef !important;
-}
-html[data-theme="light"] .aspect-\[9\/16\] .text-\[\#C6FF00\] {
-  color: #c6ff00 !important;
-}
-html[data-theme="light"] .bg-\[\#090B10\]\/75,
-html[data-theme="light"] .bg-\[\#090B10\]\/80,
-html[data-theme="light"] .bg-\[\#090B10\]\/85 {
-  background-color: rgba(9, 11, 16, 0.78) !important;
-  color: #f5f4ef !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -284,7 +369,6 @@ h1, h2, h3, h4, h5, h6 {
   animation-play-state: paused;
 }
 
-/* Continuous staggered floating animations for Hero cards */
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50% { transform: translateY(-14px) rotate(1deg); }
@@ -302,50 +386,30 @@ h1, h2, h3, h4, h5, h6 {
   to { transform: rotate(360deg); }
 }
 
-.animate-float-slow {
-  animation: float-slow 5.5s ease-in-out infinite;
-}
-.animate-float-alt {
-  animation: float-alt 6.4s ease-in-out infinite;
-}
-.animate-float-gentle {
-  animation: float-gentle 7.2s ease-in-out infinite;
-}
-.animate-spin-slow {
-  animation: spin-slow 32s linear infinite;
-}
+.animate-float-slow { animation: float-slow 5.5s ease-in-out infinite; }
+.animate-float-alt { animation: float-alt 6.4s ease-in-out infinite; }
+.animate-float-gentle { animation: float-gentle 7.2s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 32s linear infinite; }
 
-.timeline-scroll::-webkit-scrollbar {
-  height: 6px;
-}
+.timeline-scroll::-webkit-scrollbar { height: 6px; }
 .timeline-scroll::-webkit-scrollbar-track {
   background: rgba(128, 128, 128, 0.08);
   border-radius: 999px;
 }
 .timeline-scroll::-webkit-scrollbar-thumb {
-  background: rgba(198, 255, 0, 0.45);
+  background: var(--accent);
   border-radius: 999px;
 }
 
 ::selection {
-  background-color: #c6ff00;
-  color: #090b10;
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
-}
-::-webkit-scrollbar-thumb {
-  background: #232938;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #353f55;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.5); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
