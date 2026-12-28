@@ -10,6 +10,7 @@ import { MotionReelsShowcase } from '@/components/MotionReelsShowcase';
 import { ToolCardWiggle } from '@/components/ToolCardWiggle';
 import { AiToolsCard } from '@/components/AiToolsCard';
 import { ClientReviews } from '@/components/ClientReviews';
+import { StopScrollText } from '@/components/StopScrollText';
 import { Reveal } from '@/components/EditorialMotion';
 
 export const dynamic = 'force-dynamic';
@@ -38,13 +39,7 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-7 font-display text-[clamp(2.4rem,4.9vw,5.1rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.04em] text-[#F5F4EF]">
-                Visuals that{' '}
-                <span className="bg-gradient-to-r from-[#C6FF00] to-[#00E5FF] bg-clip-text text-transparent">
-                  stop
-                </span>{' '}
-                the scroll
-              </h1>
+              <StopScrollText />
 
               <div className="mt-6 max-w-xl space-y-2">
                 <p className="font-display text-lg font-semibold tracking-normal text-[#F5F4EF] sm:text-xl">
