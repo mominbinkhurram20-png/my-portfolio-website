@@ -63,6 +63,11 @@ interface ClientReviewsProps {
 }
 
 export function ClientReviews({ reviews = DEFAULT_REVIEW_SLOTS }: ClientReviewsProps) {
+  // Never show placeholder template review cards to paying clients!
+  if (!reviews.length || reviews.every((r) => r.isPlaceholder)) {
+    return null;
+  }
+
   const repeated = [...reviews, ...reviews];
 
   return (

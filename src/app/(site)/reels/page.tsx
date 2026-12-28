@@ -17,7 +17,7 @@ export default async function ReelsPage() {
   const { projects } = await getPublicSiteData();
 
   return (
-    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-12 md:px-10 md:pt-20">
+    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-24 md:px-10 md:pt-28">
       <Link
         href="/"
         className="inline-flex items-center gap-2 font-ui text-xs uppercase tracking-[0.18em] text-[#9CA3AF] transition-colors hover:text-[#C6FF00]"

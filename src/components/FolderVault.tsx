@@ -122,11 +122,25 @@ function FolderCard3D({
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5F4EF]/45 to-transparent" />
 
             <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F5F4EF]/15 bg-[#090B10]/80 px-2.5 py-1 font-ui text-[10px] font-medium uppercase tracking-[0.14em] text-[#C6FF00] backdrop-blur-md">
-                <FolderOpen className="h-3 w-3" />
+              <span
+                style={{
+                  backgroundColor: 'rgba(9,11,16,0.86)',
+                  color: '#FFFFFF',
+                  borderColor: 'rgba(255,255,255,0.22)',
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-ui text-[10px] font-medium uppercase tracking-[0.14em] backdrop-blur-md"
+              >
+                <FolderOpen className="h-3 w-3" style={{ color: 'var(--accent)' }} />
                 {badgeText}
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F4EF]/20 bg-[#090B10]/85 text-[#F5F4EF] backdrop-blur-md transition-all duration-300 group-hover:border-[#C6FF00] group-hover:bg-[#C6FF00] group-hover:text-[#090B10]">
+              <span
+                style={{
+                  backgroundColor: 'rgba(9,11,16,0.88)',
+                  color: '#FFFFFF',
+                  borderColor: 'rgba(255,255,255,0.24)',
+                }}
+                className="flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 group-hover:scale-105"
+              >
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </div>

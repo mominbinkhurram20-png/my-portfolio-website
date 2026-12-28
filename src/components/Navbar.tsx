@@ -59,8 +59,8 @@ export function Navbar({ name = 'Momin bin Khurram' }: NavbarProps) {
           className={cn(
             'pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border px-3.5 backdrop-blur-2xl transition-all duration-300 md:h-16 md:px-6',
             scrolled
-              ? 'border-[#C6FF00]/35 bg-[#090B10]/85 shadow-[0_18px_50px_rgba(0,0,0,0.6),0_0_28px_var(--accent-soft)]'
-              : 'border-[#F5F4EF]/14 bg-[#121620]/70 shadow-[0_12px_36px_rgba(0,0,0,0.38)]'
+              ? 'border-[#C6FF00]/35 bg-[#090B10]/94 shadow-[0_18px_50px_rgba(0,0,0,0.6),0_0_28px_var(--accent-soft)]'
+              : 'border-[#F5F4EF]/14 bg-[#121620]/82 shadow-[0_12px_36px_rgba(0,0,0,0.38)]'
           )}
         >
           <Link

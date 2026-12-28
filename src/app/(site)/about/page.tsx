@@ -73,22 +73,35 @@ export default async function AboutPage() {
               />
             </div>
           ) : (
-            <div className="flex aspect-[4/5] flex-col justify-between rounded-lg border border-[#F5F4EF]/12 bg-[#121620] p-8 md:p-10">
+            <div className="flex flex-col gap-8 rounded-2xl border border-[#F5F4EF]/12 bg-[#121620] p-8 md:p-10">
               <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#A3A7B0]">
                 <span>Studio Profile</span>
-                <span className="text-[#C6FF00]">PK</span>
+                <span style={{ color: 'var(--accent-text)' }} className="font-bold">PK</span>
               </div>
               <div>
-                <p className="font-editorial text-8xl leading-none text-[#C6FF00]">
+                <p
+                  style={{ color: 'var(--accent-text)' }}
+                  className="font-editorial text-7xl leading-none sm:text-8xl"
+                >
                   {profile.experience_years}
                 </p>
-                <p className="mt-2 font-display text-xl font-medium text-[#F5F4EF]">
-                  Social Media, Branding, Motion & UI/UX
+                <p className="mt-3 font-display text-xl font-medium text-[#F5F4EF]">
+                  Social Media, Branding, Motion &amp; UI/UX
                 </p>
-                <p className="mt-4 flex items-center gap-2 text-xs text-[#A3A7B0]">
+                <p className="mt-3 flex items-center gap-2 text-xs text-[#A3A7B0]">
                   <MapPin className="h-3.5 w-3.5 text-[#C6FF00]" />
                   {profile.location}
                 </p>
+              </div>
+              <div className="grid grid-cols-2 gap-3 border-t border-[#F5F4EF]/10 pt-5 text-xs">
+                <div className="rounded-xl border border-[#F5F4EF]/10 bg-[#090B10]/40 px-3.5 py-2.5">
+                  <p className="font-ui text-[10px] uppercase tracking-[0.14em] text-[#A3A7B0]">Primary Focus</p>
+                  <p className="mt-1 font-medium text-[#F5F4EF]">Social Campaigns</p>
+                </div>
+                <div className="rounded-xl border border-[#F5F4EF]/10 bg-[#090B10]/40 px-3.5 py-2.5">
+                  <p className="font-ui text-[10px] uppercase tracking-[0.14em] text-[#A3A7B0]">Workflow</p>
+                  <p className="mt-1 font-medium text-[#F5F4EF]">Ps · Ai · Figma · CapCut</p>
+                </div>
               </div>
               <div className="border-t border-[#F5F4EF]/10 pt-4 text-[11px] uppercase tracking-[0.16em] text-[#A3A7B0]">
                 Creative Studio · Lahore, Pakistan

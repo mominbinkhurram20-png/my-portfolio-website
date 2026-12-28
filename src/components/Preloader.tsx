@@ -21,12 +21,12 @@ export function Preloader() {
   useEffect(() => {
     document.body.style.overflow = 'hidden';
 
-    const t1 = setTimeout(() => setPhase('reveal'), 880);
-    const t2 = setTimeout(() => setPhase('click'), 1320);
+    const t1 = setTimeout(() => setPhase('reveal'), 560);
+    const t2 = setTimeout(() => setPhase('click'), 840);
     const t3 = setTimeout(() => {
       setPhase('done');
       document.body.style.overflow = '';
-    }, 1680);
+    }, 1120);
 
     return () => {
       clearTimeout(t1);

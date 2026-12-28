@@ -220,12 +220,15 @@ export function ReelsGalleryClient({ projects }: { projects: PortfolioProject[] 
                     alt={playing.title}
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090B10]/70 p-6 text-center backdrop-blur-sm">
-                    <Film className="h-9 w-9 text-[#C6FF00]" />
-                    <h4 className="mt-3 font-display text-lg font-bold text-[#F5F4EF]">
+                  <div
+                    style={{ backgroundColor: 'rgba(9,11,16,0.84)' }}
+                    className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm"
+                  >
+                    <Film className="h-9 w-9" style={{ color: 'var(--accent)' }} />
+                    <h4 style={{ color: '#F5F4EF' }} className="mt-3 font-display text-lg font-bold">
                       {playing.title}
                     </h4>
-                    <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF]">
+                    <p style={{ color: '#D1D5DB' }} className="mt-2 text-xs leading-relaxed">
                       {playing.description}
                     </p>
                     <p className="mt-4 rounded-full border border-[#C6FF00]/30 bg-[#C6FF00]/10 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-[#C6FF00]">

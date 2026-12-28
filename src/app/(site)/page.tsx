@@ -80,7 +80,10 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <div>
-                  <p className="whitespace-nowrap font-editorial text-3xl leading-none text-[#00E5FF] sm:text-4xl">
+                  <p
+                    style={{ color: 'var(--accent-text)' }}
+                    className="whitespace-nowrap font-editorial text-3xl leading-none sm:text-4xl"
+                  >
                     PK
                   </p>
                   <p className="mt-1.5 font-ui text-[10px] uppercase tracking-[0.18em] text-[#9CA3AF]">

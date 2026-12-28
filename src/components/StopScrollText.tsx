@@ -37,9 +37,9 @@ const FEED_POSTS_AFTER = [
   { tag: 'POST', title: 'Keep scrolling...' },
 ];
 
-const PRELOADER_MS = 1720; // Sync right with Preloader curtain lift (1680ms)
-const LAPTOP_HOLD_MS = 1850;
-const MORPH_MS = 780;
+const PRELOADER_MS = 1150; // Synced with faster Preloader curtain lift (1120ms)
+const LAPTOP_HOLD_MS = 1200;
+const MORPH_MS = 620;
 
 export function StopScrollText({ fullName, experienceYears }: StopScrollTextProps) {
   const [stage, setStage] = useState<Stage>('laptop');
@@ -149,10 +149,10 @@ export function StopScrollText({ fullName, experienceYears }: StopScrollTextProp
               clearInterval(subtitleInterval);
               setShowParagraph(true);
             }
-          }, 22);
-        }, 120);
+          }, 14);
+        }, 90);
       }
-    }, 46);
+    }, 30);
 
     return () => {
       cancelled = true;
@@ -181,9 +181,9 @@ export function StopScrollText({ fullName, experienceYears }: StopScrollTextProp
 
   return (
     <div className="mt-7 min-h-[348px] w-full sm:min-h-[350px]">
-      <div className="relative flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-8 lg:gap-10">
+      <div className="relative flex flex-col items-center gap-7 sm:flex-row sm:items-center sm:gap-8 lg:gap-10">
         {/* LEFT-ANCHORED MORPHING DEVICE: Laptop Screen -> Right-to-Left -> Mobile Phone */}
-        <div className="relative flex shrink-0 flex-col items-start">
+        <div className="relative flex shrink-0 flex-col items-center sm:items-start">
           <div className="relative">
             {/* Morphing Bezel Frame */}
             <motion.div
@@ -367,9 +367,15 @@ export function StopScrollText({ fullName, experienceYears }: StopScrollTextProp
                       ))}
                     </motion.div>
 
-                    {/* Top & Bottom Screen Vignettes */}
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-7 bg-gradient-to-b from-[#090B10] to-transparent" />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-[#090B10] to-transparent" />
+                    {/* Top & Bottom Screen Vignettes (inline dark gradients so Light Mode never smudges!) */}
+                    <div
+                      style={{ background: 'linear-gradient(to bottom, #090B10 0%, transparent 100%)' }}
+                      className="pointer-events-none absolute inset-x-0 top-0 h-7"
+                    />
+                    <div
+                      style={{ background: 'linear-gradient(to top, #090B10 0%, transparent 100%)' }}
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-7"
+                    />
 
                     {/* Phone Home Indicator Bar */}
                     <div className="absolute bottom-2 left-1/2 z-30 h-1 w-12 -translate-x-1/2 rounded-full bg-white/45" />
