@@ -25,6 +25,13 @@ const REAL_REELS: ReelItem[] = [
     videoUrl: '/reels/in-enterprises-kitchen-design.mp4',
   },
   {
+    id: 'reel-history-oud',
+    title: 'The History of the Oud',
+    subtitle: 'Documentary Reel',
+    coverUrl: '/reels/history-of-the-oud-cover.jpg',
+    videoUrl: '/reels/history-of-the-oud.mp4',
+  },
+  {
     id: 'reel-concept-mp4',
     title: 'Concept Motion Reel',
     subtitle: 'Featured Edit',
@@ -74,7 +81,7 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
   const reels: ReelItem[] = [...REAL_REELS, ...liveVideoReels];
 
   const total = reels.length;
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState(2);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [playingReel, setPlayingReel] = useState<ReelItem | null>(null);
 
@@ -351,27 +358,14 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
               </button>
 
               {playingReel.videoUrl ? (
-                <div>
-                  <SmartMedia
-                    src={playingReel.videoUrl}
-                    alt={playingReel.title}
-                    type="video"
-                    autoPlay
-                    poster={playingReel.coverUrl}
-                    className="aspect-[9/16] w-full"
-                  />
-                  {playingReel.videoUrl.includes('instagram.com') && (
-                    <a
-                      href={playingReel.videoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1.5 border-t border-white/10 bg-[#090B10] py-3 font-ui text-xs font-semibold uppercase tracking-[0.14em] text-[#C6FF00] hover:underline"
-                    >
-                      Open on Instagram
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                </div>
+                <SmartMedia
+                  src={playingReel.videoUrl}
+                  alt={playingReel.title}
+                  type="video"
+                  autoPlay
+                  poster={playingReel.coverUrl}
+                  className="aspect-[9/16] w-full"
+                />
               ) : (
                 <div className="relative aspect-[9/16] w-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

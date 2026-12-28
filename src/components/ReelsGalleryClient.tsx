@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Film, Play, X } from 'lucide-react';
+import { Film, Play, X } from 'lucide-react';
 import type { PortfolioProject } from '@/lib/types';
 import { SmartMedia } from './MediaRenderer';
 import { cn } from '@/lib/utils';
@@ -24,6 +24,14 @@ const REAL_REELS: ReelCardItem[] = [
     coverUrl: '/reels/concept-reel-01-cover.jpg',
     videoUrl: '/reels/concept-reel-01.mp4',
     description: 'Short-form concept motion reel edited by Momin bin Khurram with crisp visual pacing.',
+  },
+  {
+    id: 'r-history-oud',
+    title: 'The History of the Oud',
+    category: 'Storytelling Reels',
+    coverUrl: '/reels/history-of-the-oud-cover.jpg',
+    videoUrl: '/reels/history-of-the-oud.mp4',
+    description: 'Storytelling reel tracing the ancient history of the Oud and its influence across Europe.',
   },
   {
     id: 'r-in-kitchen',
@@ -165,27 +173,14 @@ export function ReelsGalleryClient({ projects }: { projects: PortfolioProject[] 
               </button>
 
               {playing.videoUrl ? (
-                <div>
-                  <SmartMedia
-                    src={playing.videoUrl}
-                    alt={playing.title}
-                    type="video"
-                    autoPlay
-                    poster={playing.coverUrl}
-                    className="aspect-[9/16] w-full"
-                  />
-                  {playing.videoUrl.includes('instagram.com') && (
-                    <a
-                      href={playing.videoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1.5 border-t border-white/10 bg-[#090B10] py-3 font-ui text-xs font-semibold uppercase tracking-[0.14em] text-[#C6FF00] hover:underline"
-                    >
-                      Open on Instagram
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                </div>
+                <SmartMedia
+                  src={playing.videoUrl}
+                  alt={playing.title}
+                  type="video"
+                  autoPlay
+                  poster={playing.coverUrl}
+                  className="aspect-[9/16] w-full"
+                />
               ) : (
                 <div className="relative aspect-[9/16] w-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
