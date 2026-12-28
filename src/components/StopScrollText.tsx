@@ -14,15 +14,11 @@ interface StopScrollTextProps {
  *  - LEFT:  Large mobile phone bezel pops in and stays put, continuously looping
  *           a fast feed scroll that slams to a crisp PAUSE dead-center on the
  *           "Visuals that stop the scroll" card.
- *  - RIGHT: Name, title, experience, and pitch paragraph fade in cleanly alongside
- *           the phone (no full-headline morph/replacement).
- *
- * Exact vertical pixel math (lg phone inner height = 308px, center = 154px):
- *   pt = 28px
- *   4 cards * 52px + 4 gaps * 10px = 208 + 40 = 248px
- *   Hero card starts at y = 28 + 248 = 276px, height = 156px -> center = 354px
- *   To center hero card inside 308px screen: translateY = 154 - 354 = -200px!
- *   (Slightly smaller mobile breakpoint uses a matching scaled ratio inside overflow-hidden.)
+ *  - RIGHT: Bold Typewriter intro synced to start RIGHT as Preloader lifts (~1.75s):
+ *             1. "Hi, I'm " + accented full name types out with a glowing cursor.
+ *             2. Role + Experience line types out right after.
+ *             3. Pitch paragraph glides in cleanly underneath.
+ *           Ghost-layered text prevents ANY layout shift while typing!
  */
 type FeedPhase = 'scrolling' | 'paused';
 
@@ -38,10 +34,22 @@ const FEED_POSTS_AFTER = [
   { tag: 'POST', title: 'Keep scrolling...' },
 ];
 
+const INTRO_DELAY_MS = 1750; // Synced with Preloader curtain lift (1680ms)
+
 export function StopScrollText({ fullName, experienceYears }: StopScrollTextProps) {
   const [feedPhase, setFeedPhase] = useState<FeedPhase>('scrolling');
   const [cycleKey, setCycleKey] = useState(0);
 
+  // Typewriter state
+  const prefixText = "Hi, I'm ";
+  const fullGreeting = `${prefixText}${fullName}`;
+  const subtitleText = `Graphic Designer & Visual Creative · ${experienceYears} Experience`;
+
+  const [greetingCount, setGreetingCount] = useState(0);
+  const [subtitleCount, setSubtitleCount] = useState(0);
+  const [showParagraph, setShowParagraph] = useState(false);
+
+  // Continuous phone feed loop
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     let cancelled = false;
@@ -69,15 +77,62 @@ export function StopScrollText({ fullName, experienceYears }: StopScrollTextProp
     };
   }, []);
 
+  // Typewriter sequence (waits for Preloader to finish so visitor sees every keystroke!)
+  useEffect(() => {
+    let cancelled = false;
+    let greetingInterval: ReturnType<typeof setInterval> | undefined;
+    let subtitleInterval: ReturnType<typeof setInterval> | undefined;
+
+    const startTimer = setTimeout(() => {
+      let g = 0;
+      greetingInterval = setInterval(() => {
+        if (cancelled) return;
+        g += 1;
+        setGreetingCount(g);
+        if (g >= fullGreeting.length) {
+          clearInterval(greetingInterval);
+          // Brief cinematic pause before typing role line
+          setTimeout(() => {
+            if (cancelled) return;
+            let s = 0;
+            subtitleInterval = setInterval(() => {
+              if (cancelled) return;
+              s += 1;
+              setSubtitleCount(s);
+              if (s >= subtitleText.length) {
+                clearInterval(subtitleInterval);
+                setShowParagraph(true);
+              }
+            }, 22);
+          }, 140);
+        }
+      }, 48);
+    }, INTRO_DELAY_MS);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(startTimer);
+      if (greetingInterval) clearInterval(greetingInterval);
+      if (subtitleInterval) clearInterval(subtitleInterval);
+    };
+  }, [fullGreeting, subtitleText]);
+
   const isPaused = feedPhase === 'paused';
+  const typedPrefix = fullGreeting.slice(0, Math.min(greetingCount, prefixText.length));
+  const typedName =
+    greetingCount > prefixText.length
+      ? fullGreeting.slice(prefixText.length, greetingCount)
+      : '';
+  const greetingDone = greetingCount >= fullGreeting.length;
+  const typedSubtitle = subtitleText.slice(0, subtitleCount);
 
   return (
     <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-8 lg:gap-10">
-      {/* LEFT: Larger Persistent Mobile Phone Frame (pops in once & stays!) */}
+      {/* LEFT: Larger Persistent Mobile Phone Frame (pops in & stays put!) */}
       <motion.div
         initial={{ opacity: 0, scale: 0.72, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.08 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 1.55 }}
         className="relative shrink-0"
         aria-label="Visuals that stop the scroll — live mobile feed demo"
       >
@@ -101,11 +156,7 @@ export function StopScrollText({ fullName, experienceYears }: StopScrollTextProp
           <motion.div
             key={cycleKey}
             initial={{ y: 0 }}
-            animate={
-              isPaused
-                ? { y: -200 }
-                : { y: [0, -216, -200] }
-            }
+            animate={isPaused ? { y: -200 } : { y: [0, -216, -200] }}
             transition={
               isPaused
                 ? { duration: 0.16, ease: 'easeOut' }
@@ -179,12 +230,12 @@ export function StopScrollText({ fullName, experienceYears }: StopScrollTextProp
         </div>
       </motion.div>
 
-      {/* RIGHT: Persistent Name, Title, Experience & Pitch with Smooth Fade-In */}
+      {/* RIGHT: Persistent Name, Title, Experience & Pitch — Bold Typewriter Effect */}
       <div className="max-w-md space-y-3.5">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, delay: 1.62, ease: [0.22, 1, 0.36, 1] }}
         >
           <span
             style={{
@@ -208,41 +259,75 @@ export function StopScrollText({ fullName, experienceYears }: StopScrollTextProp
           </span>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          style={{ color: 'var(--text-primary)' }}
-          className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-4xl lg:text-[2.65rem]"
-        >
-          Hi, I&apos;m{' '}
-          <span
-            style={{
-              color: 'var(--accent-text)',
-              textShadow: '0 0 26px var(--accent-glow)',
-            }}
-            className="block sm:inline"
+        {/* Line 1: Ghost-layered Typewriter Headline (0 layout shift!) */}
+        <div className="relative">
+          <h1
+            aria-label={fullGreeting}
+            className="pointer-events-none select-none font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] opacity-0 sm:text-4xl lg:text-[2.65rem]"
           >
-            {fullName}
-          </span>
-        </motion.h1>
+            {prefixText}
+            <span className="block sm:inline">{fullName}</span>
+          </h1>
+          <div
+            aria-hidden="true"
+            style={{ color: 'var(--text-primary)' }}
+            className="absolute inset-0 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-4xl lg:text-[2.65rem]"
+          >
+            {typedPrefix}
+            <span
+              style={{
+                color: 'var(--accent-text)',
+                textShadow: '0 0 26px var(--accent-glow)',
+              }}
+              className="block sm:inline"
+            >
+              {typedName}
+              {!greetingDone && (
+                <span
+                  style={{
+                    backgroundColor: 'var(--accent)',
+                    boxShadow: '0 0 12px var(--accent-glow)',
+                  }}
+                  className="ml-0.5 inline-block h-[0.86em] w-[3px] animate-pulse rounded-sm align-middle"
+                />
+              )}
+            </span>
+          </div>
+        </div>
 
+        {/* Line 2: Ghost-layered Typewriter Role + Experience */}
+        <div className="relative">
+          <p
+            aria-label={subtitleText}
+            className="pointer-events-none select-none font-ui text-xs font-semibold uppercase tracking-[0.18em] opacity-0"
+          >
+            {subtitleText}
+          </p>
+          <p
+            aria-hidden="true"
+            style={{ color: 'var(--text-primary)' }}
+            className="absolute inset-0 font-ui text-xs font-semibold uppercase tracking-[0.18em] opacity-90"
+          >
+            {typedSubtitle}
+            {greetingDone && (
+              <span
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  boxShadow: '0 0 10px var(--accent-glow)',
+                }}
+                className="ml-1 inline-block h-[1em] w-[2px] animate-pulse rounded-sm align-middle"
+              />
+            )}
+          </p>
+        </div>
+
+        {/* Line 3: Smooth Editorial Fade-In Pitch */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          style={{ color: 'var(--text-primary)' }}
-          className="font-ui text-xs font-semibold uppercase tracking-[0.18em] opacity-85"
-        >
-          Graphic Designer &amp; Visual Creative &nbsp;·&nbsp; {experienceYears} Experience
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+          animate={showParagraph ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           style={{ color: 'var(--text-secondary)' }}
-          className="text-sm leading-relaxed sm:text-base"
+          className="pt-1 text-sm leading-relaxed sm:text-base"
         >
           Your brand gets one second to earn attention online. I design scroll-stopping campaigns, motion reels, and bold identities that make people pause, trust your brand, and actually reach out to work with you.
         </motion.p>
