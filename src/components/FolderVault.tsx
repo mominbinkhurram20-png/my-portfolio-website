@@ -303,9 +303,25 @@ export function FolderVault({
                   {(socialCategory.subcategories ?? []).map((sub: PortfolioSubcategory, idx) => {
                     const subProjs = projects.filter((p) => p.subcategory_id === sub.id);
                     const totalDesigns = countDesigns(subProjs);
-                    const peekImgs = subProjs
-                      .flatMap((p) => (p.media ?? []).slice(0, 2).map((m) => m.url))
-                      .slice(0, 2);
+                    const allUrls = subProjs.flatMap((p) => {
+                      const mUrls = (p.media ?? []).map((m) => m.url).filter(Boolean);
+                      return mUrls.length > 0
+                        ? mUrls
+                        : p.cover_image_url
+                          ? [p.cover_image_url]
+                          : [];
+                    });
+                    // Pick strictly DISTINCT images different from the front cover!
+                    const seen = new Set<string>();
+                    if (sub.cover_image_url) seen.add(sub.cover_image_url);
+                    const distinctPeeks: string[] = [];
+                    for (const u of allUrls) {
+                      if (!seen.has(u)) {
+                        seen.add(u);
+                        distinctPeeks.push(u);
+                        if (distinctPeeks.length === 2) break;
+                      }
+                    }
 
                     return (
                       <FolderCard3D
@@ -315,11 +331,7 @@ export function FolderVault({
                         subtitle={sub.description}
                         badgeText={`${totalDesigns} ${totalDesigns === 1 ? 'Design' : 'Designs'}`}
                         coverUrl={sub.cover_image_url}
-                        peekImages={
-                          peekImgs.length > 0
-                            ? peekImgs
-                            : [sub.cover_image_url, socialCategory.cover_image_url]
-                        }
+                        peekImages={distinctPeeks}
                         onClick={() => {
                           setSelectedCatId(socialCategory.id);
                           setSelectedSubId(sub.id);

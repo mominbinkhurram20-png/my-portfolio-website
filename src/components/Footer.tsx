@@ -14,9 +14,13 @@ export function Footer({ profile, socialLinks }: FooterProps) {
   const whatsappDigits = (profile.phone || '+923218460150').replace(/[^0-9]/g, '');
   const whatsappUrl = `https://wa.me/${whatsappDigits}`;
 
-  const instagramLink =
-    socialLinks.find((s) => s.platform.toLowerCase().includes('instagram'))?.url ||
-    'https://www.instagram.com/';
+  const rawInsta = socialLinks.find((s) =>
+    s.platform.toLowerCase().includes('instagram')
+  )?.url;
+  const hasRealInstagram = Boolean(
+    rawInsta && !/^https?:\/\/(www\.)?instagram\.com\/?$/i.test(rawInsta.trim())
+  );
+  const instagramLink = rawInsta || '';
   const linkedinLink =
     socialLinks.find((s) => s.platform.toLowerCase().includes('linkedin'))?.url ||
     'https://www.linkedin.com/in/momin-bin-khurram-803808425/';
@@ -79,27 +83,29 @@ export function Footer({ profile, socialLinks }: FooterProps) {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9CA3AF] group-hover:text-[#25D366]" />
               </a>
 
-              <a
-                href={instagramLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 rounded-xl border border-[#F5F4EF]/12 bg-[#121620] px-4 py-3.5 transition-colors hover:border-pink-400/60"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-pink-500/15 text-pink-400">
-                    <InstagramIcon className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-ui text-[10px] uppercase tracking-[0.16em] text-[#9CA3AF]">
-                      Instagram
-                    </p>
-                    <p className="truncate font-sans text-sm font-medium text-[#F5F4EF]">
-                      Follow Creative Feed
-                    </p>
+              {hasRealInstagram && (
+                <a
+                  href={instagramLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-[#F5F4EF]/12 bg-[#121620] px-4 py-3.5 transition-colors hover:border-pink-400/60"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-pink-500/15 text-pink-400">
+                      <InstagramIcon className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-ui text-[10px] uppercase tracking-[0.16em] text-[#9CA3AF]">
+                        Instagram
+                      </p>
+                      <p className="truncate font-sans text-sm font-medium text-[#F5F4EF]">
+                        Follow Creative Feed
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9CA3AF] group-hover:text-pink-400" />
-              </a>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9CA3AF] group-hover:text-pink-400" />
+                </a>
+              )}
 
               <a
                 href={linkedinLink}

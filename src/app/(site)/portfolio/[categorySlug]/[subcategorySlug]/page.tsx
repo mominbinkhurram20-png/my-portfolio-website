@@ -35,7 +35,7 @@ export default async function SubcategoryGalleryPage({ params }: Props) {
   const subProjects = projects.filter((p) => p.subcategory_id === subcategory.id);
 
   return (
-    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-10 md:px-10 md:pt-16">
+    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-24 md:px-10 md:pt-28">
       {/* Breadcrumb */}
       <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#A3A7B0]">
         <Link href="/portfolio" className="hover:text-[#C6FF00]">

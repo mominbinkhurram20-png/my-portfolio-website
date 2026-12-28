@@ -35,7 +35,7 @@ export default async function CategoryDetailPage({ params }: Props) {
   const subcategories = category.subcategories ?? [];
 
   return (
-    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-10 md:px-10 md:pt-16">
+    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-24 md:px-10 md:pt-28">
       <Link
         href="/portfolio"
         className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#A3A7B0] transition-colors hover:text-[#C6FF00]"

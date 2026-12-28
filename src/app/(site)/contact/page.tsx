@@ -18,7 +18,7 @@ export default async function ContactPage() {
   const { profile, socialLinks } = await getPublicProfile();
 
   return (
-    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-12 md:px-10 md:pt-20">
+    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-24 md:px-10 md:pt-28">
       <div className="mb-14 grid gap-6 border-b border-[#F5F4EF]/12 pb-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <p className="font-display text-xs uppercase tracking-[0.22em] text-[#C6FF00]">
@@ -82,17 +82,30 @@ export default async function ContactPage() {
                 Social Profiles
               </p>
               <div className="mt-3 flex flex-wrap gap-2.5">
+                {(() => {
+                  const ig = socialLinks.find((s) =>
+                    s.platform.toLowerCase().includes('instagram')
+                  )?.url;
+                  if (!ig || /^https?:\/\/(www\.)?instagram\.com\/?$/i.test(ig.trim())) {
+                    return null;
+                  }
+                  return (
+                    <a
+                      href={ig}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#F5F4EF]/12 bg-[#090B10] px-4 py-2 font-sans text-xs font-medium text-[#F5F4EF] hover:border-pink-400/60 hover:text-pink-400"
+                    >
+                      <InstagramIcon className="h-3.5 w-3.5" />
+                      Instagram
+                    </a>
+                  );
+                })()}
                 <a
-                  href={socialLinks.find((s) => s.platform.toLowerCase().includes('instagram'))?.url || 'https://www.instagram.com/'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#F5F4EF]/12 bg-[#090B10] px-4 py-2 font-sans text-xs font-medium text-[#F5F4EF] hover:border-pink-400/60 hover:text-pink-400"
-                >
-                  <InstagramIcon className="h-3.5 w-3.5" />
-                  Instagram
-                </a>
-                <a
-                  href={socialLinks.find((s) => s.platform.toLowerCase().includes('linkedin'))?.url || 'https://www.linkedin.com/'}
+                  href={
+                    socialLinks.find((s) => s.platform.toLowerCase().includes('linkedin'))?.url ||
+                    'https://www.linkedin.com/in/momin-bin-khurram-803808425/'
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-[#F5F4EF]/12 bg-[#090B10] px-4 py-2 font-sans text-xs font-medium text-[#F5F4EF] hover:border-[#0A66C2]/70 hover:text-[#5BA8FF]"
@@ -115,13 +128,15 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          {socialLinks.length > 0 && (
+          {socialLinks.filter((s) => !s.platform.toLowerCase().includes('email')).length > 0 && (
             <div className="rounded-lg border border-[#F5F4EF]/10 bg-[#121620] p-7">
               <p className="font-display text-xs uppercase tracking-[0.2em] text-[#C6FF00]">
                 Social Channels
               </p>
               <ul className="mt-4 divide-y divide-[#F5F4EF]/8">
-                {socialLinks.map((social) => (
+                {socialLinks
+                  .filter((s) => !s.platform.toLowerCase().includes('email'))
+                  .map((social) => (
                   <li key={social.id}>
                     <a
                       href={social.url}

@@ -19,7 +19,7 @@ export default async function AboutPage() {
   const { profile, experience, education, skills } = await getPublicSiteData();
 
   return (
-    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-12 md:px-10 md:pt-20">
+    <PageEntrance className="mx-auto max-w-7xl px-6 pb-24 pt-24 md:px-10 md:pt-28">
       {/* Intro Hero */}
       <div className="grid gap-12 border-b border-[#F5F4EF]/12 pb-16 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">

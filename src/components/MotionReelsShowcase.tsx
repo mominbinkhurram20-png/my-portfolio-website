@@ -255,6 +255,26 @@ export function MotionReelsShowcase({ projects = [] }: MotionReelsShowcaseProps)
                 className="h-full w-full object-cover"
                 draggable={false}
               />
+
+              {/* 3–5s Muted Opening Hover Preview for Direct Video Reels */}
+              {isHovered &&
+                reel.videoUrl &&
+                /\.(mp4|webm|mov)(\?.*)?$/i.test(reel.videoUrl) && (
+                  <video
+                    src={reel.videoUrl}
+                    muted
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    onTimeUpdate={(e) => {
+                      if (e.currentTarget.currentTime >= 4.5) {
+                        e.currentTarget.currentTime = 0;
+                      }
+                    }}
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
+
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B10]/92 via-[#090B10]/15 to-[#090B10]/25" />
 
               {/* Soft dim overlay when sibling reel is focused (GPU-cheap replacement for heavy blur!) */}
