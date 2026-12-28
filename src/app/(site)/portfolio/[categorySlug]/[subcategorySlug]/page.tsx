@@ -3,8 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { getPublicSiteData } from '@/lib/data';
-import { ProjectGalleryClient } from '@/components/ProjectGalleryClient';
-import { SmartMedia } from '@/components/MediaRenderer';
+import { InstagramGridGallery } from '@/components/InstagramGridGallery';
 import { PageEntrance } from '@/components/EditorialMotion';
 
 export const dynamic = 'force-dynamic';
@@ -50,46 +49,34 @@ export default async function SubcategoryGalleryPage({ params }: Props) {
         <span className="text-[#C6FF00]">{subcategory.name}</span>
       </div>
 
-      <div className="mt-8 grid gap-8 border-b border-[#F5F4EF]/12 pb-12 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#C6FF00]">
-            {category.name} Subcategory
+      <div className="mt-8 border-b border-[#F5F4EF]/12 pb-8">
+        <p className="text-xs uppercase tracking-[0.22em] text-[#C6FF00]">
+          {category.name}
+        </p>
+        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F5F4EF] sm:text-5xl">
+          {subcategory.name}
+        </h1>
+        {subcategory.description && (
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#A3A7B0]">
+            {subcategory.description}
           </p>
-          <h1 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-[#F5F4EF] sm:text-5xl">
-            {subcategory.name}
-          </h1>
-          {subcategory.description && (
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A3A7B0]">
-              {subcategory.description}
-            </p>
-          )}
-          <div className="mt-6">
-            <Link
-              href={`/portfolio/${category.slug}`}
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#F5F4EF] transition-colors hover:text-[#C6FF00]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              All {category.name} Folders
-            </Link>
-          </div>
-        </div>
-
-        <div className="lg:col-span-5">
-          <div className="aspect-[16/10] overflow-hidden rounded-md border border-[#F5F4EF]/12 bg-[#121620]">
-            <SmartMedia
-              src={subcategory.cover_image_url}
-              alt={subcategory.cover_alt || subcategory.name}
-              className="h-full w-full object-cover"
-            />
-          </div>
+        )}
+        <div className="mt-6">
+          <Link
+            href={`/portfolio/${category.slug}`}
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#F5F4EF] transition-colors hover:text-[#C6FF00]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All {category.name} Folders
+          </Link>
         </div>
       </div>
 
-      <div className="mt-12">
-        <ProjectGalleryClient
+      <div className="mt-10">
+        <InstagramGridGallery
           projects={subProjects}
           emptyTitle="Still working on it"
-          emptySubtitle="Fresh work for this collection is coming soon — check back shortly."
+          emptySubtitle="Fresh designs for this collection are coming soon."
         />
       </div>
     </PageEntrance>
